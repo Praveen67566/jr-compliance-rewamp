@@ -1,5 +1,11 @@
 # Frontend consent enforcement and setup
 
+**Campaign exception, 1 December 2026:** `/ads/bis-certification` and `/thank-you`
+now have a direct, server-rendered GTM bootstrap that loads independently of
+consent. All other routes retain the isolated behavior documented below.
+See [the campaign container audit](campaign-gtm-audit.md) for the exact scope,
+published-tag overlap, consent limitations and verification results.
+
 Updated 21 November 2026. Scope: the active frontend and local browser tests.
 The updated Privacy Policy, its CMS content, navigation, forms, lead payloads,
 and accessibility controls have not been edited. No deployment or vendor-account

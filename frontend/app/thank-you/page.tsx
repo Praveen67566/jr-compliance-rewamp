@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 
 import { SitePageShell } from "@/components/site-page-shell";
+import { CampaignTagManager } from "@/components/privacy/campaign-tag-manager";
 import { getHomepage } from "@/lib/content";
 
 export const revalidate = 60;
@@ -18,6 +19,8 @@ export default async function ThankYouPage() {
   const content = await getHomepage();
 
   return (
+    <>
+    <CampaignTagManager />
     <SitePageShell footer={content.footer} navigation={content.navigation} site={content.site}>
       <section className="relative isolate flex min-h-[680px] items-center overflow-hidden bg-navy-950 px-[18px] pb-24 pt-[150px] text-white sm:px-[22px] lg:px-8">
         <div className="absolute inset-0 -z-20 opacity-40 [background-image:linear-gradient(rgba(139,220,255,0.12)_1px,transparent_1px),linear-gradient(90deg,rgba(139,220,255,0.12)_1px,transparent_1px)] [background-size:54px_54px]" aria-hidden="true" />
@@ -35,5 +38,6 @@ export default async function ThankYouPage() {
         </div>
       </section>
     </SitePageShell>
+    </>
   );
 }

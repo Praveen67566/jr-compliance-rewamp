@@ -193,7 +193,8 @@ test("CTA events respect consent, revocation and GPC without duplicate GTM", asy
     dispatchEvent(new StorageEvent("storage", { key: "jr-consent" }));
   }, enabled);
   await setConsent(true);
-  await expect(page.locator('iframe#google-tag-manager')).toHaveCount(1);
+  await expect(page.locator('script#campaign-gtm-container')).toHaveCount(1);
+  await expect(page.locator('iframe#google-tag-manager')).toHaveCount(0);
   await click();
   expect(await page.evaluate("window.dataLayer.filter(e => e.event === 'cta_click').at(-1)")).toMatchObject({ event: "cta_click", cta_type: "consultation", cta_location: "hero", page_path: "/ads/bis-certification" });
   // Prevent an external WhatsApp visit while exercising the actual tracked anchor.

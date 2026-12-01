@@ -106,11 +106,4 @@ If a command cannot be run, clearly explain why.
 
 ## Prompt:-
 
-Complete consent enforcement so optional analytics, GTM, pixels and heatmaps start only after the relevant permission and stop future tracking after withdrawal.
-Add regional privacy controls using trusted location data, agreed consent-renewal rules and existing GPC support. Use the updated privacy policy without editing it.
-Test no consent, acceptance, rejection, custom choices, withdrawal, renewal and returning visits. Report any external dependencies or verification gaps.
-completely test this.
-
-also inhance the ui of your privacy choice popup reference image is provided.
-
-Apart from this don't change anything else. i don't want any disruption in current website flow.
+Now See GTM is not visible in pagesource of jrcompliance.com why is that so this is read only so tell me only the reason.

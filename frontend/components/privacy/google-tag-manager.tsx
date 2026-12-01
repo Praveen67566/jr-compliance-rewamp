@@ -4,18 +4,66 @@ import { useEffect, useRef } from "react";
 import { usePathname } from "next/navigation";
 import { usePrivacy } from "./privacy-provider";
 import { clearOptionalStorage, trackingFrameDocument, trackingEvent } from "@/lib/privacy-tracking";
+import { usesDirectTagManager } from "@/lib/campaign-tracking";
 
-type TagWindow = Window & { dataLayer?: unknown[] };
+type TagWindow = Window & {
+  dataLayer?: unknown[];
+  gtag?: (...args: unknown[]) => void;
+  fbq?: (...args: unknown[]) => void;
+  __jrCampaignMetaAllowed?: boolean;
+  __jrCampaignMetaInitialized?: boolean;
+};
 
-/** Mixed container: require BOTH purposes. The opaque frame cannot observe the
- * parent DOM, install parent timers, access its storage, or survive withdrawal. */
+/** Ordinary routes keep the existing isolated, consent-gated container.
+ * The two campaign routes supply their own server-rendered direct bootstrap. */
 export function GoogleTagManager() {
   const { allowed, register, ready } = usePrivacy();
   const pathname = usePathname();
-  const permitted = allowed("analytics") && allowed("marketing");
+  const documentPath = useRef(pathname);
+  const direct = usesDirectTagManager(pathname);
+  // Main-page vendor code cannot be unloaded. Cross this boundary with a fresh
+  // document so it never survives onto a route using the isolated loader.
+  // Also re-run page-load triggers when the campaign form reaches /thank-you.
+  const reload = documentPath.current !== pathname && (direct || usesDirectTagManager(documentPath.current));
+  const permitted = !direct && !reload && allowed("analytics") && allowed("marketing");
   const frame = useRef<HTMLIFrameElement | null>(null);
   const permission = useRef(allowed);
   permission.current = allowed;
+
+  useEffect(() => {
+    if (reload) window.location.reload();
+  }, [reload]);
+
+  useEffect(() => {
+    if (!direct || reload) return;
+    const tagWindow = window as TagWindow;
+    const analytics = allowed("analytics");
+    const marketing = allowed("marketing");
+    tagWindow.gtag?.("consent", "update", {
+      analytics_storage: analytics ? "granted" : "denied",
+      ad_storage: marketing ? "granted" : "denied",
+      ad_user_data: marketing ? "granted" : "denied",
+      ad_personalization: marketing ? "granted" : "denied",
+    });
+    // Keep the existing Meta permission rule. The bootstrap deduplicates init
+    // and PageView against the published container and discards denied events.
+    tagWindow.__jrCampaignMetaAllowed = analytics && marketing;
+    if (analytics && marketing) {
+      tagWindow.fbq?.("consent", "grant");
+      if (!tagWindow.__jrCampaignMetaInitialized) {
+        tagWindow.__jrCampaignMetaInitialized = true;
+        tagWindow.fbq?.("init", "1027798165813441");
+        tagWindow.fbq?.("track", "PageView");
+        if (!document.querySelector('script[src="https://connect.facebook.net/en_US/fbevents.js"]')) {
+          const script = document.createElement("script");
+          script.id = "campaign-meta-pixel-base";
+          script.async = true;
+          script.src = "https://connect.facebook.net/en_US/fbevents.js";
+          document.head.append(script);
+        }
+      }
+    } else tagWindow.fbq?.("consent", "revoke");
+  }, [allowed, direct, reload]);
 
   useEffect(() => {
     const analytics = register({ id: "google-tag-manager", category: "analytics" });
