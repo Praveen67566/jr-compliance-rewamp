@@ -153,16 +153,23 @@ export const getHomepage = cachePublicPage(async function getHomepage(): Promise
 
 /** Static campaign and shared fallback chrome; deliberately makes no CMS request. */
 export function getBisAdsPage(): BisAdsPageContent {
+  const whatsAppHref = `https://api.whatsapp.com/send?${new URLSearchParams({
+    phone: "919266450125",
+    text: "Hi, I'd like to know more about BIS certification for my product.",
+    type: "phone_number",
+    app_absent: "0",
+  })}`;
+
   return {
     ...bisAdsPage,
     site: {
       ...fallbackHomepage.site,
       logo: "/images/jrc-logo.png",
-      whatsAppHref: bisCertificationAdPage.whatsApp.href,
+      whatsAppHref,
     },
     navigation: fallbackHomepage.navigation,
     footer: fallbackHomepage.footer,
-    whatsAppHref: bisCertificationAdPage.whatsApp.href,
+    whatsAppHref,
     trustedLabel: bisCertificationAdPage.trustedLabel,
     trustedBrands: fallbackHomepage.trustedLogos.slice(0, 6),
   };

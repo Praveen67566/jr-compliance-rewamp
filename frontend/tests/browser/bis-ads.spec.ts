@@ -38,7 +38,7 @@ test("static copy, section sequence, metadata, anchors and contact destinations"
   await expect(page.locator('link[rel="canonical"]')).toHaveAttribute("href", /\/ads\/bis-certification$/);
   await expect(page).toHaveTitle(bisAdsPage.seo.title);
   for (const link of await page.locator('a[data-bis-cta="consultation"]').all()) await expect(link).toHaveAttribute("href", "#expert-consultation");
-  for (const link of await page.locator('a[data-bis-cta="whatsapp"]').all()) await expect(link).toHaveAttribute("href", /^https:\/\/wa\.me\/919266450125/);
+  for (const link of await page.locator('a[data-bis-cta="whatsapp"]').all()) await expect(link).toHaveAttribute("href", /^https:\/\/api\.whatsapp\.com\/send\?phone=919266450125&text=.*BIS\+certification/);
   for (const link of await page.locator('a[data-bis-cta="call"]').all()) await expect(link).toHaveAttribute("href", "tel:1800121410410");
   const navigation = page.getByRole("navigation", { name: "BIS certification sections" });
   await expect(navigation.locator('a[data-bis-cta="navigation"]')).toHaveText(["Included", "Cert Types", "Benefits", "Process", "FAQ"]);
@@ -62,7 +62,7 @@ for (const [name, width, height] of [["desktop", 1440, 1000], ["tablet", 820, 11
     await expect(page.locator("#expert-consultation")).toBeVisible();
     const floatingWhatsApp = page.getByRole("link", { name: "Chat with JR Compliance on WhatsApp", exact: true });
     await expect(floatingWhatsApp).toBeVisible();
-    await expect(floatingWhatsApp).toHaveAttribute("href", /^https:\/\/wa\.me\/919266450125/);
+    await expect(floatingWhatsApp).toHaveAttribute("href", /^https:\/\/api\.whatsapp\.com\/send\?phone=919266450125&text=.*BIS\+certification/);
     const floatingBox = await floatingWhatsApp.boundingBox();
     expect(floatingBox!.x).toBeGreaterThan(width / 2);
     expect(await floatingWhatsApp.evaluate((link) => getComputedStyle(link).position)).toBe("fixed");
