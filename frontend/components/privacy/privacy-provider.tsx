@@ -168,20 +168,24 @@ export function PrivacyProvider({ children }: { children: ReactNode }) {
       {children}
       <p className="sr-only" role="status">{notice}</p>
       {ready && !record && categories.length > 0 ? (
-        <section className="consent-banner fixed inset-x-3 bottom-[calc(6rem+max(env(safe-area-inset-bottom),var(--sticky-cta-offset,0px)))] z-[90] mx-auto max-h-[65dvh] max-w-[1320px] overflow-y-auto rounded-[22px] border border-cobalt-700/30 bg-cloud p-5 font-sans text-navy-950 shadow-[0_12px_60px_rgba(3,15,43,0.22)] sm:p-6 lg:p-7 min-[1100px]:inset-x-[100px] min-[1100px]:bottom-[calc(1rem+max(env(safe-area-inset-bottom),var(--sticky-cta-offset,0px)))]" aria-labelledby="cookie-consent-title">
-          <div className="flex items-center gap-3">
-            <span className="grid size-10 shrink-0 place-items-center rounded-xl border border-cobalt-700/20 bg-ice text-cobalt-700" aria-hidden="true"><PreferenceIcon name="shield" className="size-6" /></span>
-            <h2 className="m-0 font-sans text-lg font-bold leading-tight sm:text-xl" id="cookie-consent-title">{privacyCopy.title}</h2>
-          </div>
-          <p className="mb-4 mt-3 max-w-[110ch] text-sm leading-relaxed sm:text-base">{privacyCopy.description}</p>
-          {gpc ? <p className="mb-4 rounded-lg border border-cobalt-700/20 bg-ice px-3 py-2 text-sm">Global Privacy Control is enabled. External media and marketing remain off.</p> : null}
-          <div className="flex flex-col justify-between gap-4 lg:flex-row lg:items-center">
-          <div className="grid grid-cols-2 gap-2 sm:flex sm:flex-wrap sm:gap-3">
-            <button className="preference-button" onClick={acceptAvailable} type="button">Accept All</button>
-            <button className="preference-button" onClick={() => save({ ...rejectedChoices })} type="button">Reject All</button>
-            <button className="preference-button col-span-2" onClick={openPreferences} type="button">Customize Preferences</button>
-          </div>
-          <a className="inline-flex min-h-11 shrink-0 items-center self-start text-sm font-semibold underline underline-offset-4" href="/privacy-policy">Privacy policy</a>
+        <section className="consent-banner fixed inset-x-3 bottom-[calc(6rem+max(env(safe-area-inset-bottom),var(--sticky-cta-offset,0px)))] z-[90] mx-auto max-h-[65dvh] max-w-[1320px] overflow-y-auto rounded-2xl border border-cobalt-700/20 bg-cloud p-4 font-sans text-navy-950 shadow-[0_8px_40px_rgba(3,15,43,0.18)] sm:px-5 min-[1100px]:inset-x-[100px] min-[1100px]:bottom-[calc(1rem+max(env(safe-area-inset-bottom),var(--sticky-cta-offset,0px)))]" aria-labelledby="cookie-consent-title">
+          <div className="flex flex-col gap-3 xl:flex-row xl:items-center xl:gap-6">
+            <div className="flex min-w-0 flex-1 items-start gap-3">
+              <span className="grid size-8 shrink-0 place-items-center rounded-lg border border-cobalt-700/15 bg-ice text-cobalt-700" aria-hidden="true"><PreferenceIcon name="shield" className="size-5" /></span>
+              <div className="min-w-0 flex-1">
+                <h2 className="m-0 font-sans text-base font-bold leading-snug" id="cookie-consent-title">{privacyCopy.title}</h2>
+                <p className="mb-0 mt-1 text-[0.8125rem] leading-relaxed text-navy-700">
+                  {privacyCopy.description}{" "}
+                  <a className="rounded-sm font-semibold text-cobalt-700 underline underline-offset-2 hover:text-navy-950" href="/privacy-policy">Privacy policy</a>
+                </p>
+                {gpc ? <p className="mb-0 mt-2 rounded-lg border border-cobalt-700/20 bg-ice px-2.5 py-1.5 text-xs leading-relaxed">Global Privacy Control is enabled. External media and marketing remain off.</p> : null}
+              </div>
+            </div>
+            <div className="grid grid-cols-2 gap-2 sm:ml-11 sm:flex sm:flex-wrap xl:ml-0 xl:max-w-[45%] xl:shrink-0">
+              <button className="preference-button" onClick={acceptAvailable} type="button">Accept All</button>
+              <button className="preference-button" onClick={() => save({ ...rejectedChoices })} type="button">Reject All</button>
+              <button className="preference-button consent-customize col-span-2" onClick={openPreferences} type="button">Customize Preferences</button>
+            </div>
           </div>
         </section>
       ) : null}

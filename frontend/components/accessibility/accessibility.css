@@ -26,6 +26,22 @@
 .preference-dialog fieldset { min-inline-size: 0; }
 .preference-dialog label > span { min-width: 0; }
 .consent-banner { overflow-wrap: anywhere; }
+.consent-banner .preference-button {
+  padding: 0.5rem 0.875rem;
+  border-color: var(--blue-navy-800);
+  border-radius: 0.5rem;
+  font-size: 0.8125rem;
+}
+.consent-banner .preference-button:hover { border-color: var(--blue-navy-700); }
+.consent-banner .consent-customize {
+  border-color: rgb(13 92 184 / 30%);
+  background: transparent;
+  color: var(--blue-navy-800);
+}
+.consent-banner .consent-customize:hover {
+  border-color: var(--blue-cobalt-700);
+  background: var(--blue-ice);
+}
 .privacy-choice input:checked { background-color: var(--blue-sky); border-color: var(--blue-sky); }
 .preference-dialog-header {
   background: radial-gradient(ellipse at 100% 0, rgb(22 140 245 / 28%), transparent 65%),
