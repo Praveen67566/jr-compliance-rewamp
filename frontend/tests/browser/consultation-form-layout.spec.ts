@@ -39,7 +39,9 @@ for (const width of [1440, 320]) {
       await expect(country).toBeFocused();
       await country.selectOption("IN");
       await expect(prefix).toContainText("IN +91");
-      await form.getByRole("button", { name: /Tell us about your requirements/ }).click();
+      if (pathname === "/contact-us") {
+        await form.getByRole("button", { name: /Tell us about your requirements/ }).click();
+      }
       await expect(form.getByRole("textbox", { name: /Tell us about your requirements/ })).toBeVisible();
       const messageLabel = await form.locator('label[for$="-message"]').boundingBox();
       expect(messageLabel!.height).toBeLessThanOrEqual(1);

@@ -19,6 +19,7 @@ import type { LeadFormSettings } from "@/lib/types";
 type ConsultationFormProps = {
   settings: LeadFormSettings;
   pageTitle: string;
+  messageRequired?: boolean;
   className?: string;
   id?: string;
 };
@@ -89,7 +90,7 @@ function englishPhoneCountries() {
     .sort((left, right) => left.name.localeCompare(right.name, "en"));
 }
 
-function validate(values: FormValues): FormErrors {
+function validate(values: FormValues, messageRequired: boolean): FormErrors {
   const errors: FormErrors = {};
   const name = values.name.trim();
   const email = values.email.trim();
@@ -104,7 +105,9 @@ function validate(values: FormValues): FormErrors {
   if (!normalizeLeadPhoneForCountry(values.phone, values.phoneCountry)) {
     errors.phone = phoneErrorMessage;
   }
-  if (message && (message.length < 5 || message.length > LEAD_MESSAGE_MAX_LENGTH)) {
+  if (messageRequired && !message) {
+    errors.message = "Please tell us about your requirements.";
+  } else if (message && (message.length < 5 || message.length > LEAD_MESSAGE_MAX_LENGTH)) {
     errors.message = `Please enter 5 to ${LEAD_MESSAGE_MAX_LENGTH} characters.`;
   }
   if (!values.consent) {
@@ -169,6 +172,7 @@ function ReassuranceIcon({ kind }: { kind: "secure" | "time" }) {
 export function ConsultationForm({
   settings,
   pageTitle,
+  messageRequired = false,
   className = "",
   id = "expert-consultation",
 }: ConsultationFormProps) {
@@ -244,7 +248,7 @@ export function ConsultationForm({
       values.phone,
       values.phoneCountry,
     );
-    const nextErrors = validate(values);
+    const nextErrors = validate(values, messageRequired);
     setErrors(nextErrors);
     if (Object.keys(nextErrors).length) {
       setStatus("error");
@@ -256,7 +260,7 @@ export function ConsultationForm({
         const focusInvalidField = () => {
           document.getElementById(`${fieldId}-${firstInvalidField}`)?.focus();
         };
-        if (firstInvalidField === "message" && !messageExpanded) {
+        if (firstInvalidField === "message" && !messageRequired && !messageExpanded) {
           setMessageExpanded(true);
           window.setTimeout(focusInvalidField, 0);
         } else {
@@ -480,33 +484,35 @@ export function ConsultationForm({
           </div>
 
           <div>
-            <button
-              aria-controls={`${fieldId}-message-panel`}
-              aria-expanded={messageExpanded}
-              className={`group/message flex min-h-11 w-full items-center gap-2.5 rounded-xl border px-3.5 py-2.5 text-left text-[0.82rem] font-semibold transition-[border-color,background-color,color] duration-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sky ${
-                errors.message
-                  ? "border-sky-strong bg-sky/10 text-white"
-                  : "border-sky/15 bg-white/[0.035] text-ice/72 hover:border-sky/35 hover:bg-white/[0.065] hover:text-white"
-              }`}
-              id={`${fieldId}-message-toggle`}
-              onClick={() => setMessageExpanded((expanded) => !expanded)}
-              type="button"
-            >
-              <svg
-                aria-hidden="true"
-                className={`size-4 flex-none text-sky transition-transform duration-200 motion-reduce:transition-none ${messageExpanded ? "rotate-90" : ""}`}
-                fill="none"
-                viewBox="0 0 24 24"
+            {!messageRequired ? (
+              <button
+                aria-controls={`${fieldId}-message-panel`}
+                aria-expanded={messageExpanded}
+                className={`group/message flex min-h-11 w-full items-center gap-2.5 rounded-xl border px-3.5 py-2.5 text-left text-[0.82rem] font-semibold transition-[border-color,background-color,color] duration-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sky ${
+                  errors.message
+                    ? "border-sky-strong bg-sky/10 text-white"
+                    : "border-sky/15 bg-white/[0.035] text-ice/72 hover:border-sky/35 hover:bg-white/[0.065] hover:text-white"
+                }`}
+                id={`${fieldId}-message-toggle`}
+                onClick={() => setMessageExpanded((expanded) => !expanded)}
+                type="button"
               >
-                <path d="m9 5 7 7-7 7" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round" strokeWidth="1.8" />
-              </svg>
-              <span className="min-w-0 flex-1 leading-4">
-                {settings.messageLabel} <span className="font-medium text-sky">(optional)</span>
-              </span>
-            </button>
-            <div className="pt-2.5" hidden={!messageExpanded} id={`${fieldId}-message-panel`}>
+                <svg
+                  aria-hidden="true"
+                  className={`size-4 flex-none text-sky transition-transform duration-200 motion-reduce:transition-none ${messageExpanded ? "rotate-90" : ""}`}
+                  fill="none"
+                  viewBox="0 0 24 24"
+                >
+                  <path d="m9 5 7 7-7 7" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round" strokeWidth="1.8" />
+                </svg>
+                <span className="min-w-0 flex-1 leading-4">
+                  {settings.messageLabel} <span className="font-medium text-sky">(optional)</span>
+                </span>
+              </button>
+            ) : null}
+            <div className={messageRequired ? undefined : "pt-2.5"} hidden={!messageRequired && !messageExpanded} id={`${fieldId}-message-panel`}>
               <label className="sr-only" htmlFor={`${fieldId}-message`}>
-                {settings.messageLabel} (optional)
+                {settings.messageLabel} ({messageRequired ? "required" : "optional"})
               </label>
               <textarea
                 aria-describedby={`${fieldId}-message-hint${errors.message ? ` ${fieldId}-message-error` : ""}`}
@@ -518,11 +524,12 @@ export function ConsultationForm({
                 name="message"
                 onChange={(event) => updateValue("message", event.target.value)}
                 placeholder={settings.messagePlaceholder}
+                required={messageRequired}
                 rows={3}
                 value={values.message}
               />
               <span className="sr-only" id={`${fieldId}-message-hint`}>
-                Optional; if provided, enter 5 to {LEAD_MESSAGE_MAX_LENGTH} characters.
+                {messageRequired ? "Required; enter" : "Optional; if provided, enter"} 5 to {LEAD_MESSAGE_MAX_LENGTH} characters.
               </span>
               {errors.message ? <p className="mb-0 mt-1 text-xs text-sky-strong" id={`${fieldId}-message-error`}>{errors.message}</p> : null}
             </div>

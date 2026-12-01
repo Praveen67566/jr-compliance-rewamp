@@ -116,7 +116,7 @@ export function BisAdsPage({ content }: { content: Content }) {
             <div className="[&>div]:justify-start"><Actions content={content} location="hero" dark /></div>
           </div>
           <div className="order-2 w-full max-w-[560px] justify-self-center min-[980px]:col-start-2 min-[980px]:row-span-2 min-[980px]:row-start-1">
-            <ConsultationForm pageTitle={content.hero.title} settings={content.site.leadForm} />
+            <ConsultationForm pageTitle={content.hero.title} settings={content.site.leadForm} messageRequired />
           </div>
         </div>
       </section>

@@ -171,6 +171,7 @@ test("shared form validation, normalized payload, UTM capture, failure, loading 
   await form.getByRole("textbox", { name: "Full Name", exact: true }).fill("Test BIS Enquiry");
   await form.getByRole("textbox", { name: "Email Address", exact: true }).fill("bis-test@example.com");
   await form.locator('input[name="phone"]').fill("9876543210");
+  await form.locator('textarea[name="message"]').fill("I need BIS certification for electronics.");
   await form.locator('input[name="consent"]').check();
   await submit.click();
   await expect(form.getByRole("button", { name: "Sending your request..." })).toBeDisabled();
