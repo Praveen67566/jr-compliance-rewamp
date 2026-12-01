@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 
-import { LegalPage } from "@/components/legal/legal-page";
+import { PrivacyPolicyContent as LegalPage } from "@/app/privacy-policy/privacy-policy-content";
 import { getLegalPage } from "@/lib/content";
 import { pageMetadata } from "@/lib/page-metadata";
 

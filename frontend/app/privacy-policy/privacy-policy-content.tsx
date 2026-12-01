@@ -3,6 +3,7 @@ import type { LegalPageContent } from "@/lib/types";
 
 import styles from "./privacy-policy.module.css";
 import { renderPrivacyPolicyRichText } from "./rich-text";
+import { PrivacySectionLink } from "./section-link";
 
 export function PrivacyPolicyContent({ content }: { content: LegalPageContent }) {
   const usedAnchors = new Set<string>();
@@ -26,7 +27,7 @@ export function PrivacyPolicyContent({ content }: { content: LegalPageContent })
     <ul role="list" className={styles.sectionLinks}>
       {sections.map((section) => (
         <li key={section.anchor}>
-          <a href={`#${section.anchor}`}>{section.title}</a>
+          <PrivacySectionLink anchor={section.anchor} label={section.title} />
         </li>
       ))}
     </ul>
