@@ -259,14 +259,14 @@ export function BisCertificationAdPage({ content }: { content: BisCertificationA
       </div>
 
       <div className="site-floating-control site-floating-control--right fixed z-50">
-        {introOpen ? <div className="absolute bottom-[100px] right-0 w-[290px] max-w-[calc(100vw-2rem)] rounded-[20px] border border-sky/30 bg-navy-800 p-5 shadow-[0_24px_60px_rgba(0,8,34,0.4)]" id="bis-ad-whatsapp-preview">
+        {introOpen ? <div className="absolute bottom-[124px] right-0 w-[290px] max-w-[calc(100vw-2rem)] rounded-[20px] border border-sky/30 bg-navy-800 p-5 shadow-[0_24px_60px_rgba(0,8,34,0.4)]" id="bis-ad-whatsapp-preview">
           <button className="absolute right-3 top-3 grid size-8 cursor-pointer place-items-center rounded-full border border-sky/20 bg-navy-950 text-ice hover:text-sky focus-visible:outline-2 focus-visible:outline-sky" type="button" aria-label="Close WhatsApp introduction" onClick={() => setIntroOpen(false)}>×</button>
           <p className="mb-1 pr-6 text-sm font-bold text-cloud">{content.whatsApp.assistant}</p><p className="mb-4 text-xs text-sky">{content.whatsApp.status}</p>
           {typing ? <p className="text-sky" aria-label="Assistant is typing"><span aria-hidden="true" className="motion-safe:animate-pulse">● ● ●</span></p> : <p className="mb-4 text-sm leading-relaxed text-ice">{content.whatsApp.message}</p>}
           <a className={`${primary} min-h-11 w-full px-3`} href={content.whatsApp.href} target="_blank" rel="noreferrer"><WhatsAppIcon />{content.whatsApp.label}</a>
         </div> : null}
         <a className="relative grid size-[60px] place-items-center rounded-full border border-sky/50 bg-linear-to-br from-electric to-cobalt-700 text-white shadow-[0_12px_28px_rgba(22,140,245,0.35)] hover:brightness-110 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-sky" href={content.whatsApp.href} target="_blank" rel="noreferrer" aria-label={content.whatsApp.label} aria-describedby={introOpen ? "bis-ad-whatsapp-preview" : undefined}>
-          <span className="absolute -top-7 rounded-full border border-sky/40 bg-navy-800 px-2 py-1 text-[0.625rem] font-bold whitespace-nowrap text-sky max-[559px]:sr-only">{content.whatsApp.badge}</span><WhatsAppIcon />
+          <span className="absolute right-[calc(100%+0.75rem)] top-1/2 -translate-y-1/2 rounded-full border border-sky/40 bg-navy-800 px-2 py-1 text-[0.625rem] font-bold whitespace-nowrap text-sky max-[559px]:sr-only">{content.whatsApp.badge}</span><WhatsAppIcon />
         </a>
       </div>
 

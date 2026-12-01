@@ -102,8 +102,8 @@ export function AccessibilityToolbar() {
   const motionLocked = osMotion || effective.seizureSafe || effective.blind || effective.adhdFriendly;
   const contrastLocked = osContrast || effective.lowVision;
   return <>
-    <button className="accessibility-launcher site-floating-control site-floating-control--left group fixed z-[45] grid size-[60px] cursor-pointer place-items-center rounded-full border border-sky/60 bg-[linear-gradient(145deg,var(--blue-cobalt-700),var(--blue-navy-800))] text-cloud shadow-[0_8px_28px_rgba(0,8,34,0.4),inset_0_1px_rgba(168,228,255,0.3)] transition hover:border-sky hover:brightness-110" type="button" aria-label="Accessibility" aria-haspopup="dialog" title="Accessibility settings" onClick={(event) => { event.currentTarget.focus(); setNotice(""); setOpen(true); }}>
-      <PreferenceIcon name="accessibility" className="size-[28px]" />
+    <button className="accessibility-launcher site-floating-control site-floating-control--right site-floating-control--above fixed z-[45] mr-[8px] grid size-[44px] cursor-pointer place-items-center rounded-full border border-sky/40 bg-[linear-gradient(145deg,var(--blue-cobalt-700),var(--blue-navy-800))] text-cloud shadow-[0_4px_14px_rgba(0,8,34,0.25)] transition-[bottom,filter,border-color] duration-500 ease-[cubic-bezier(.22,1,.36,1)] hover:border-sky hover:brightness-110 motion-reduce:transition-none" type="button" aria-label="Accessibility" aria-haspopup="dialog" title="Accessibility settings" onClick={(event) => { event.currentTarget.focus(); setNotice(""); setOpen(true); }}>
+      <PreferenceIcon name="accessibility" className="size-[22px]" />
     </button>
     {open ? <PreferenceDialog className="accessibility-dialog" title="Accessibility settings" description="Combine profiles and individual controls. Changes apply immediately; saving uses this browser's storage." onClose={() => setOpen(false)} footer={<>
       <div className="grid grid-cols-2 gap-2 max-[399px]:grid-cols-1">

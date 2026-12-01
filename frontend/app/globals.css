@@ -138,13 +138,14 @@ h3 {
 }
 
 .site-floating-control {
-  bottom: calc(1rem + max(env(safe-area-inset-bottom), var(--sticky-cta-offset, 0px)));
+  bottom: calc(1rem + max(env(safe-area-inset-bottom), var(--sticky-cta-offset, 0px)) + var(--floating-control-offset, 0px));
 }
+.site-floating-control--above { --floating-control-offset: 72px; }
 .site-floating-control--left { left: calc(1rem + env(safe-area-inset-left)); }
 .site-floating-control--right { right: calc(1rem + env(safe-area-inset-right)); }
 
 @media (min-width: 560px) {
-  .site-floating-control { bottom: calc(1.5rem + max(env(safe-area-inset-bottom), var(--sticky-cta-offset, 0px))); }
+  .site-floating-control { bottom: calc(1.5rem + max(env(safe-area-inset-bottom), var(--sticky-cta-offset, 0px)) + var(--floating-control-offset, 0px)); }
   .site-floating-control--left { left: calc(1.5rem + env(safe-area-inset-left)); }
   .site-floating-control--right { right: calc(1.5rem + env(safe-area-inset-right)); }
 }

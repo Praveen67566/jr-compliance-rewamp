@@ -168,7 +168,7 @@ export function PrivacyProvider({ children }: { children: ReactNode }) {
       {children}
       <p className="sr-only" role="status">{notice}</p>
       {ready && !record && categories.length > 0 ? (
-        <section className="consent-banner fixed inset-x-3 bottom-[calc(6rem+max(env(safe-area-inset-bottom),var(--sticky-cta-offset,0px)))] z-[90] mx-auto max-h-[65dvh] max-w-[1320px] overflow-y-auto rounded-2xl border border-cobalt-700/20 bg-cloud p-4 font-sans text-navy-950 shadow-[0_8px_40px_rgba(3,15,43,0.18)] sm:px-5 min-[1100px]:inset-x-[100px] min-[1100px]:bottom-[calc(1rem+max(env(safe-area-inset-bottom),var(--sticky-cta-offset,0px)))]" aria-labelledby="cookie-consent-title">
+        <section className="consent-banner fixed inset-x-3 bottom-[calc(9rem+max(env(safe-area-inset-bottom),var(--sticky-cta-offset,0px)))] z-[90] mx-auto max-h-[min(65dvh,calc(100dvh-10rem-max(env(safe-area-inset-bottom),var(--sticky-cta-offset,0px))))] max-w-[1320px] min-[1100px]:max-h-[65dvh] overflow-y-auto rounded-2xl border border-cobalt-700/20 bg-cloud p-4 font-sans text-navy-950 shadow-[0_8px_40px_rgba(3,15,43,0.18)] sm:px-5 min-[1100px]:inset-x-[100px] min-[1100px]:bottom-[calc(1rem+max(env(safe-area-inset-bottom),var(--sticky-cta-offset,0px)))]" aria-labelledby="cookie-consent-title">
           <div className="flex flex-col gap-3 xl:flex-row xl:items-center xl:gap-6">
             <div className="flex min-w-0 flex-1 items-start gap-3">
               <span className="grid size-8 shrink-0 place-items-center rounded-lg border border-cobalt-700/15 bg-ice text-cobalt-700" aria-hidden="true"><PreferenceIcon name="shield" className="size-5" /></span>
