@@ -106,4 +106,13 @@ If a command cannot be run, clearly explain why.
 
 ## Prompt:-
 
-Now See GTM is not visible in pagesource of jrcompliance.com why is that so this is read only so tell me only the reason.
+Now there are few changes:-
+
+1. I want in All Service Pages a Pusblished On Date to be shown in small strip and when the page is modified show the modified date this section i want to come after real review for real speed section.
+
+2. In real Review for Real Speed Section quote and person name should not be compulsory like not required and if they are not given then show the 
+ UI according to existing content like i don't want there to be gap.
+
+3. In Phone Preview Before hamburger icon i want a calling icon small one.
+
+-> refernce images are provided.

@@ -1867,7 +1867,7 @@ function mapFixedServiceResultsSection(value: unknown): RegistrationResultsSecti
     .filter((stat): stat is RegistrationResultStat => Boolean(stat))
     .slice(0, 3);
 
-  return ratingLabel && ratingSource && title && description && stats.length && quote && name
+  return ratingLabel && ratingSource && title && description && stats.length
     ? {
         rating: {
           label: ratingLabel,
@@ -1876,8 +1876,8 @@ function mapFixedServiceResultsSection(value: unknown): RegistrationResultsSecti
         title,
         description,
         stats,
-        quote,
-        name,
+        ...(quote ? { quote } : {}),
+        ...(name ? { name } : {}),
         ...(role ? { role } : {}),
         ...(company ? { company } : {}),
       }
@@ -2877,8 +2877,18 @@ function withStrapiUpdatedAt<T extends PageChromeContent>(
   content: T | null,
   rawPage: unknown,
 ): T | null {
-  const updatedAt = strapiTimestamp(record(rawPage).updatedAt);
-  return content && updatedAt ? { ...content, updatedAt } : content;
+  const page = record(rawPage);
+  const updatedAt = strapiTimestamp(page.updatedAt);
+  const publishedAt = strapiTimestamp(page.publishedAt);
+  const firstPublishedAt = strapiTimestamp(page.firstPublishedAt);
+  return content
+    ? {
+        ...content,
+        ...(updatedAt ? { updatedAt } : {}),
+        ...(publishedAt ? { publishedAt } : {}),
+        ...(firstPublishedAt ? { firstPublishedAt } : {}),
+      }
+    : null;
 }
 
 async function getPaginatedPublishedEntries(

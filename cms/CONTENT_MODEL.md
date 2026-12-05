@@ -266,6 +266,25 @@ themed circular holders. Existing local fallbacks retain their approved
 sections; published CMS records may intentionally omit any optional section,
 including Breakdown, without borrowing fallback copy.
 
+`config/features.ts` enables Strapi's built-in
+[`firstPublishedAt` tracking](https://docs.strapi.io/cms/features/draft-and-publish#recording-the-first-publication-date)
+for Draft & Publish content. The fixed service template displays this original
+publication date in a compact strip immediately after Results, or in that same
+position when Results is omitted. `updatedAt` from the published version supplies
+“Modified on” when its timestamp is later, including same-day edits, using India
+time for both labels.
+Global certificate services reuse the strip after their Conclusion card.
+Draft-only edits do not change the public strip. Older CMS responses without
+`firstPublishedAt` use `publishedAt`; local fallbacks omit dates rather than invent
+them. When tracking is first enabled for an existing document, Strapi initializes
+it from the currently stored publication timestamp; earlier publication history
+cannot be reconstructed. Keep this feature enabled to preserve stored dates.
+
+Results `quote` and `personName` are independently optional, as are `personRole`
+and `companyName`. Missing quotes omit the quotation markup; missing attribution
+omits its divider and caption. When all testimonial fields are empty, rating,
+heading, description, and metrics fill the panel width without an empty column.
+
 | Field | Strapi field | Rules |
 | --- | --- | --- |
 | `title` | Short text | Required; public H1 and CMS record name |
@@ -792,7 +811,7 @@ settings, colour pickers, Webflow IDs, or public form endpoints.
 | `registration.youtube-video-section` | `eyebrow` short text*, `title` short text*, `description` long text, `videos` repeatable `registration.youtube-video`* (minimum 1) |
 | `registration.breakdown-group` | `title` short text*, `icon` single image media, `items` repeatable `registration.text-item`* |
 | `registration.breakdown-section` | `eyebrow` short text*, `title` short text*, `groups` repeatable `registration.breakdown-group`* |
-| `registration.results-section` | `ratingLabel` short text*, `ratingSource` short text*, `title` short text*, `description` long text*, `stats` repeatable `about.stat`* (minimum 1, maximum 3), `quote` long text*, `personName` short text*, `personRole` short text, `companyName` short text |
+| `registration.results-section` | `ratingLabel` short text*, `ratingSource` short text*, `title` short text*, `description` long text*, `stats` repeatable `about.stat`* (minimum 1, maximum 3), `quote` long text, `personName` short text, `personRole` short text, `companyName` short text |
 | `registration.faq-item` | `question` short text*, `answer` long text* |
 | `registration.faq-section` | `eyebrow` short text*, `title` short text*, `items` repeatable `registration.faq-item`* |
 

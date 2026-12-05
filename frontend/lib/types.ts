@@ -282,6 +282,10 @@ export type PageChromeContent = {
   footer: FooterContent;
   /** Strapi's document timestamp; local fallback content intentionally omits it. */
   updatedAt?: string;
+  /** Latest published version; local fallback content has no invented dates. */
+  publishedAt?: string;
+  /** Original publication date, preserved by Strapi across later publications. */
+  firstPublishedAt?: string;
 };
 
 /** Fixed, frontend-only content for the /ads/bis-certification campaign. */
@@ -755,8 +759,8 @@ export type RegistrationResultsSection = {
   title: string;
   description: string;
   stats: RegistrationResultStat[];
-  quote: string;
-  name: string;
+  quote?: string;
+  name?: string;
   role?: string;
   company?: string;
 };

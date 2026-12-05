@@ -1,6 +1,6 @@
 import type { NextConfig } from "next";
 
-import { legacyFssaiServiceAliases, legacyFssaiServiceSlugs } from "./lib/service-route-config";
+import { legacyFssaiServiceAliases, legacyFssaiServiceSlugs } from "./lib/service-route-config.ts";
 
 const securityHeaders = [
   { key: "X-Content-Type-Options", value: "nosniff" },

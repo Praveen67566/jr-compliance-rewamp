@@ -109,7 +109,7 @@ function pageDetails(page: CrawlerPage, url: string): string {
     if (data.resultsSection) {
       const result = data.resultsSection;
       section(result.title, result.description, `${result.rating.label} — ${result.rating.source}`,
-        ...result.stats.map((stat) => `${stat.value}: ${stat.label}`), result.quote,
+        ...result.stats.map((stat) => `${stat.value}: ${stat.label}`), result.quote ?? "",
         [result.name, result.role, result.company].filter(Boolean).join(", "));
     }
     if (data.tickerCta) section(data.tickerCta.title);

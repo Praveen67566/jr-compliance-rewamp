@@ -6,6 +6,7 @@ import { RouteClosingCta } from "@/components/editorial/route-closing-cta";
 import { ConsultationForm } from "@/components/forms/consultation-form";
 import { TrustedBrandsMarquee } from "@/components/home/trusted-brands-marquee";
 import { SitePageShell } from "@/components/site-page-shell";
+import { ServicePublicationStrip } from "@/components/service-publication-strip";
 import { RotatingEarthBackground } from "@/components/visuals/rotating-earth-background";
 import { linkTargetProps } from "@/lib/link-props";
 import {
@@ -399,6 +400,8 @@ function AdvantageCard({ item, index }: { item: RegistrationDetail; index: numbe
 
 function ResultsSection({ section }: { section: RegistrationResultsSection }) {
   const attribution = [section.role, section.company].filter(Boolean).join(" · ");
+  const hasAttribution = Boolean(section.name || attribution);
+  const hasTestimonial = Boolean(section.quote || hasAttribution);
   const statsGrid =
     section.stats.length === 1
       ? "grid-cols-1"
@@ -425,7 +428,7 @@ function ResultsSection({ section }: { section: RegistrationResultsSection }) {
         className="pointer-events-none absolute inset-x-0 top-0 h-[3px] bg-[linear-gradient(90deg,var(--blue-cobalt-700),var(--blue-electric),var(--blue-sky))]"
       />
 
-      <div className="relative grid min-w-0 gap-6 min-[900px]:grid-cols-[minmax(0,1fr)_minmax(280px,0.78fr)] min-[900px]:items-center min-[1100px]:gap-8">
+      <div className={`relative grid min-w-0 gap-6 min-[900px]:items-center min-[1100px]:gap-8 ${hasTestimonial ? "min-[900px]:grid-cols-[minmax(0,1fr)_minmax(280px,0.78fr)]" : "grid-cols-1"}`}>
         <div className="min-w-0">
           <div className="flex w-fit max-w-full flex-wrap items-center gap-x-3 gap-y-2 rounded-full border border-sky/16 bg-sky/6 px-3 py-2 text-[0.72rem] text-ice/76">
             <strong className="font-extrabold text-white">{section.rating.label}</strong>
@@ -472,25 +475,32 @@ function ResultsSection({ section }: { section: RegistrationResultsSection }) {
           </dl>
         </div>
 
-        <blockquote className="relative mx-0 mb-0 min-w-0 rounded-[18px] border border-sky/14 bg-navy-950/55 p-5 min-[560px]:p-6">
-          <span className="mb-3 block font-display text-3xl leading-none text-sky/70" aria-hidden="true">
-            “
-          </span>
-          <p className="mb-0 max-w-[54ch] break-words text-[0.95rem] font-semibold leading-7 tracking-normal text-ice/88">
-            {section.quote}
-          </p>
-          <footer className="mt-4 border-t border-sky/12 pt-4 text-xs leading-5 text-ice/62">
-            <cite className="not-italic">
-              <span className="flex items-start gap-3">
-                <span className="mt-1.5 size-1.5 shrink-0 rounded-full bg-electric shadow-[0_0_10px_rgba(22,140,245,0.55)]" aria-hidden="true" />
-                <span className="min-w-0 break-words">
-                  <strong className="font-semibold text-white">{section.name}</strong>
-                  {attribution ? <span> · {attribution}</span> : null}
+        {hasTestimonial ? (
+          <figure className="relative m-0 min-w-0 rounded-[18px] border border-sky/14 bg-navy-950/55 p-5 min-[560px]:p-6">
+            {section.quote ? (
+              <blockquote className="m-0">
+                <span className="mb-3 block font-display text-3xl leading-none text-sky/70" aria-hidden="true">
+                  “
                 </span>
-              </span>
-            </cite>
-          </footer>
-        </blockquote>
+                <p className="mb-0 max-w-[54ch] break-words text-[0.95rem] font-semibold leading-7 tracking-normal text-ice/88">
+                  {section.quote}
+                </p>
+              </blockquote>
+            ) : null}
+            {hasAttribution ? (
+              <figcaption className={`text-xs leading-5 text-ice/62 ${section.quote ? "mt-4 border-t border-sky/12 pt-4" : ""}`}>
+                <span className="flex items-start gap-3">
+                  <span className="mt-1.5 size-1.5 shrink-0 rounded-full bg-electric shadow-[0_0_10px_rgba(22,140,245,0.55)]" aria-hidden="true" />
+                  <span className="min-w-0 break-words">
+                    {section.name ? <strong className="font-semibold text-white">{section.name}</strong> : null}
+                    {section.name && attribution ? " · " : null}
+                    {attribution ? <span>{attribution}</span> : null}
+                  </span>
+                </span>
+              </figcaption>
+            ) : null}
+          </figure>
+        ) : null}
       </div>
     </article>
   );
@@ -884,7 +894,9 @@ export function CompanyRegistrationPage({
     content.extraContent?.length ||
       content.writtenBy ||
       content.youtubeVideos ||
-      content.resultsSection,
+      content.resultsSection ||
+      content.firstPublishedAt ||
+      content.publishedAt,
   );
 
   return (
@@ -1246,6 +1258,11 @@ export function CompanyRegistrationPage({
               ) : null}
 
               {content.resultsSection ? <ResultsSection section={content.resultsSection} /> : null}
+              <ServicePublicationStrip
+                firstPublishedAt={content.firstPublishedAt}
+                publishedAt={content.publishedAt}
+                updatedAt={content.updatedAt}
+              />
             </div>
             {hasExtraContentSidebar ? (
               <ExtraContentSidebar

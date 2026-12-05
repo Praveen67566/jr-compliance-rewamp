@@ -30,12 +30,10 @@
       "max": 3
     },
     "quote": {
-      "type": "text",
-      "required": true
+      "type": "text"
     },
     "personName": {
-      "type": "string",
-      "required": true
+      "type": "string"
     },
     "personRole": {
       "type": "string"

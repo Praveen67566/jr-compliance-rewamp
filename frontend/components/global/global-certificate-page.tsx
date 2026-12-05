@@ -2,6 +2,7 @@ import { RouteClosingCta } from "@/components/editorial/route-closing-cta";
 import { ConsultationForm } from "@/components/forms/consultation-form";
 import { GlobalProcessImage } from "@/components/global/global-process-image";
 import { SitePageShell } from "@/components/site-page-shell";
+import { ServicePublicationStrip } from "@/components/service-publication-strip";
 import { RotatingEarthBackground } from "@/components/visuals/rotating-earth-background";
 import { linkTargetProps } from "@/lib/link-props";
 import type { GlobalCertificatePageContent, Link } from "@/lib/types";
@@ -442,6 +443,12 @@ export function GlobalCertificatePage({ content }: GlobalCertificatePageProps) {
               ))}
             </div>
           </article>
+          <ServicePublicationStrip
+            className="mt-6"
+            firstPublishedAt={content.firstPublishedAt}
+            publishedAt={content.publishedAt}
+            updatedAt={content.updatedAt}
+          />
         </div>
       </section>
 

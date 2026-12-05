@@ -388,8 +388,6 @@ describe("service-detail content mirrors", () => {
       "ratingSource",
       "title",
       "description",
-      "quote",
-      "personName",
     ]) {
       assert.equal(resultsAttributes[field]?.required, true);
     }
@@ -405,8 +403,8 @@ describe("service-detail content mirrors", () => {
       min: 1,
       max: 3,
     });
-    assert.deepEqual(resultsAttributes.quote, { type: "text", required: true });
-    assert.deepEqual(resultsAttributes.personName, { type: "string", required: true });
+    assert.deepEqual(resultsAttributes.quote, { type: "text" });
+    assert.deepEqual(resultsAttributes.personName, { type: "string" });
     assert.deepEqual(resultsAttributes.personRole, { type: "string" });
     assert.deepEqual(resultsAttributes.companyName, { type: "string" });
     assert.deepEqual(detailAttributes.icon, optionalImage);
@@ -516,7 +514,7 @@ describe("service-detail content mirrors", () => {
     assert.match(component, /aria-labelledby="service-results-heading"/);
     assert.match(component, /<dl className=/);
     assert.match(component, /<blockquote className=/);
-    assert.match(component, /<cite className="not-italic">/);
+    assert.match(component, /<figcaption className=/);
     assert.match(component, /Array\.from\(\{ length: 5 \}/);
     assert.doesNotMatch(component, /Doola|Trustpilot/i);
     assert.match(strapiAdapter, /trustedLogos: \{ logo: true \}/);
@@ -742,7 +740,7 @@ describe("service-detail content mirrors", () => {
     assert.match(resultsMapper, /\.slice\(0, 3\)/);
     assert.match(
       resultsMapper,
-      /ratingLabel && ratingSource && title && description && stats\.length && quote && name/,
+      /ratingLabel && ratingSource && title && description && stats\.length/,
     );
     assert.match(resultsMapper, /: null;/);
   });
