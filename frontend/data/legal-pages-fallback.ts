@@ -1,8 +1,10 @@
 import type { LegalPageData, LegalPageSlug } from "@/lib/types";
+import { cookiePolicyFallback } from "@/data/cookie-policy-fallback";
 
 /**
  * Normalized legal copy from the three approved legacy footer pages. The
  * records contain semantic Blocks data only—no Webflow markup or behavior.
+ * Cookie Policy is original copy based on the active frontend's behaviour.
  */
 export const fallbackLegalPages = [
   {
@@ -5604,7 +5606,8 @@ export const fallbackLegalPages = [
       "robots": "index,follow",
       "noIndex": false
     }
-  }
+  },
+  cookiePolicyFallback,
 ] satisfies LegalPageData[];
 
 export const legalPageSlugs: LegalPageSlug[] = fallbackLegalPages.map(({ slug }) => slug);

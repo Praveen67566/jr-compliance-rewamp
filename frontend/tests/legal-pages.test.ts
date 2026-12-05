@@ -19,6 +19,7 @@ const expectedSlugs = [
   "privacy-policy",
   "terms-and-conditions",
   "purchase-and-billing",
+  "cookie-policy",
 ] as const;
 
 function repositoryFile(path: string): string {
@@ -61,7 +62,7 @@ function blockCounts(page: LegalPageData) {
 }
 
 describe("fixed legal-page system", () => {
-  it("keeps all three typed fallbacks identical to the CMS migration mirror", () => {
+  it("keeps all four typed fallbacks identical to the CMS migration mirror", () => {
     assert.deepEqual(fallbackLegalPages, legalPageSeed);
     assert.deepEqual(legalPageSlugs, expectedSlugs);
     assert.equal(new Set(legalPageSlugs).size, expectedSlugs.length);
@@ -140,7 +141,7 @@ describe("fixed legal-page system", () => {
 
   it("uses the completed local routes in fallback and CMS-managed footer data", () => {
     const expectedLinks = expectedSlugs.map((slug, index) => ({
-      label: ["Privacy Policy", "Terms and Conditions", "Purchase and Billing"][index],
+      label: ["Privacy Policy", "Terms and Conditions", "Purchase and Billing", "Cookie Policy"][index],
       href: `/${slug}`,
     }));
 
@@ -170,14 +171,14 @@ describe("fixed legal-page system", () => {
       "seo",
       "sortOrder",
     ]);
-    assert.equal(attributes.slug.regex, "^(privacy-policy|terms-and-conditions|purchase-and-billing)$");
+    assert.equal(attributes.slug.regex, "^(privacy-policy|terms-and-conditions|purchase-and-billing|cookie-policy)$");
     assert.equal(attributes.introduction.type, "blocks");
     assert.equal(attributes.sections.component, "shared.legal-notice");
     assert.equal(attributes.sections.repeatable, true);
     assert.equal(attributes.sections.min, 1);
     assert.equal(attributes.seo.component, "shared.seo");
     assert.equal(attributes.sortOrder.min, 0);
-    assert.equal(attributes.sortOrder.max, 2);
+    assert.equal(attributes.sortOrder.max, 3);
     assert.equal("dynamiczone" in attributes, false);
   });
 

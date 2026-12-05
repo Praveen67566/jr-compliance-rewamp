@@ -30,13 +30,14 @@ for (const path of ["/ads/bis-certification", "/thank-you"]) {
     expect(await page.evaluate("window.testConsentAtGtmLoad[0]")).toEqual([
       "consent", "default", { analytics_storage: "denied", ad_storage: "denied", ad_user_data: "denied", ad_personalization: "denied" },
     ]);
-    await page.getByRole("button", { name: "Reject All", exact: true }).click();
+    await page.getByRole("button", { name: "Customize Preferences", exact: true }).click();
+    await page.getByRole("button", { name: "Save preferences", exact: true }).click();
     await expect.poll(() => lastConsent(page)).toMatchObject({ analytics_storage: "denied", ad_storage: "denied" });
     expect(await page.evaluate("window.testMetaLoads || 0")).toBe(0);
     expect(await page.evaluate("window.fbq.queue.filter(e => e[0] === 'track').length")).toBe(0);
     await page.reload();
     await expect.poll(() => page.evaluate("window.testGtmLoads")).toBe(1);
-    await expect(page.getByRole("button", { name: "Reject All", exact: true })).toHaveCount(0);
+    await expect(page.locator(".consent-banner")).toHaveCount(0);
     expect(await page.evaluate("window.testMetaLoads || 0")).toBe(0);
   });
 }

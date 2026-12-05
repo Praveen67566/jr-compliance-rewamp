@@ -5,7 +5,7 @@
     "singularName": "legal-page",
     "pluralName": "legal-pages",
     "displayName": "Legal Page",
-    "description": "One of the three fixed, CMS-managed footer legal pages."
+    "description": "One of the four fixed, CMS-managed footer legal pages."
   },
   "options": {
     "draftAndPublish": true
@@ -19,7 +19,7 @@
     "slug": {
       "type": "uid",
       "targetField": "title",
-      "regex": "^(privacy-policy|terms-and-conditions|purchase-and-billing)$",
+      "regex": "^(privacy-policy|terms-and-conditions|purchase-and-billing|cookie-policy)$",
       "required": true
     },
     "eyebrow": {
@@ -45,7 +45,7 @@
     "sortOrder": {
       "type": "integer",
       "min": 0,
-      "max": 2,
+      "max": 3,
       "required": true
     }
   }

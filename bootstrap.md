@@ -108,11 +108,9 @@ If a command cannot be run, clearly explain why.
 
 Now there are few changes:-
 
-1. I want in All Service Pages a Pusblished On Date to be shown in small strip and when the page is modified show the modified date this section i want to come after real review for real speed section.
+1. see the https://www.bmw.in/en/footer/footer-section/cookie-policy-new.html cookie policy page on bmw website based on the our website context 
+and content create one.
 
-2. In real Review for Real Speed Section quote and person name should not be compulsory like not required and if they are not given then show the 
- UI according to existing content like i don't want there to be gap.
+2. see in the refernce image in the privacy choices popup there is to be only two options i want accect all or with customize.
 
-3. In Phone Preview Before hamburger icon i want a calling icon small one.
-
--> refernce images are provided.
+Apart from this don't change in existing flow.

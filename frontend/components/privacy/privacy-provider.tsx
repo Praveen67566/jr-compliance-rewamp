@@ -176,6 +176,7 @@ export function PrivacyProvider({ children }: { children: ReactNode }) {
                 <h2 className="m-0 font-sans text-base font-bold leading-snug" id="cookie-consent-title">{privacyCopy.title}</h2>
                 <p className="mb-0 mt-1 text-[0.8125rem] leading-relaxed text-navy-700">
                   {privacyCopy.description}{" "}
+                  <a className="mr-2 rounded-sm font-semibold text-cobalt-700 underline underline-offset-2 hover:text-navy-950" href="/cookie-policy">Cookie policy</a>
                   <a className="rounded-sm font-semibold text-cobalt-700 underline underline-offset-2 hover:text-navy-950" href="/privacy-policy">Privacy policy</a>
                 </p>
                 {gpc ? <p className="mb-0 mt-2 rounded-lg border border-cobalt-700/20 bg-ice px-2.5 py-1.5 text-xs leading-relaxed">Global Privacy Control is enabled. External media and marketing remain off.</p> : null}
@@ -183,8 +184,7 @@ export function PrivacyProvider({ children }: { children: ReactNode }) {
             </div>
             <div className="grid grid-cols-2 gap-2 sm:ml-11 sm:flex sm:flex-wrap xl:ml-0 xl:max-w-[45%] xl:shrink-0">
               <button className="preference-button" onClick={acceptAvailable} type="button">Accept All</button>
-              <button className="preference-button" onClick={() => save({ ...rejectedChoices })} type="button">Reject All</button>
-              <button className="preference-button consent-customize col-span-2" onClick={openPreferences} type="button">Customize Preferences</button>
+              <button className="preference-button consent-customize" onClick={openPreferences} type="button">Customize Preferences</button>
             </div>
           </div>
         </section>
@@ -225,7 +225,10 @@ export function PrivacyProvider({ children }: { children: ReactNode }) {
           </div>
           <div className="mt-3 flex flex-wrap items-center justify-between gap-3">
             <button className="inline-flex min-h-10 cursor-pointer items-center gap-1.5 rounded-lg border-0 bg-transparent px-1 text-xs font-semibold text-sky underline underline-offset-4" type="button" onClick={() => save({ ...rejectedChoices }, false)}><PreferenceIcon name="reset" className="size-3.5 shrink-0" />Reset optional preferences</button>
-            <a className="inline-flex min-h-10 items-center rounded px-1 text-xs font-semibold text-ice underline underline-offset-4" href="/privacy-policy">Privacy policy</a>
+            <span className="flex flex-wrap gap-3">
+              <a className="inline-flex min-h-10 items-center rounded px-1 text-xs font-semibold text-ice underline underline-offset-4" href="/cookie-policy">Cookie policy</a>
+              <a className="inline-flex min-h-10 items-center rounded px-1 text-xs font-semibold text-ice underline underline-offset-4" href="/privacy-policy">Privacy policy</a>
+            </span>
           </div>
           <p className="mb-0 mt-2 text-[0.6875rem] leading-relaxed text-ice/80">{record ? `Last saved ${new Date(record.updatedAt).toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" })}` : "Save to apply your preferences."}</p>
           {policy.maxAgeDays !== null ? <p className="mb-0 mt-2 text-xs leading-relaxed text-ice/80">We ask you to renew your choices after {policy.maxAgeDays} days, or when privacy settings change.</p> : null}

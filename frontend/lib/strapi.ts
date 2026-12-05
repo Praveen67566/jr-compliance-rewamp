@@ -2793,6 +2793,7 @@ const fixedLegalPageSlugs = new Set<LegalPageSlug>([
   "privacy-policy",
   "terms-and-conditions",
   "purchase-and-billing",
+  "cookie-policy",
 ]);
 
 function legalPageQuery(slug: LegalPageSlug): string {

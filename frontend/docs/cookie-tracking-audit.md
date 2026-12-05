@@ -1,5 +1,22 @@
 # Frontend consent enforcement and setup
 
+**Cookie policy and banner, 5 December 2026:** `/cookie-policy` documents the
+existing storage, optional integrations and campaign exception using the shared
+CMS legal-page contract. The initial banner offers Accept All and Customize
+Preferences; visitors can decline all categories by saving the default unchecked
+choices inside Customize Preferences. Withdrawal, GPC, consent storage/version,
+tracking, forms and the campaign flow are unchanged.
+
+Validation for this change: all 196 unit tests, frontend typecheck/production
+build and CMS production build passed. Cookie Policy at 320px and 1440px,
+consent enforcement and campaign tracking browser checks passed. Across the
+broader Chromium run and focused rerun, 42 of 43 scenarios passed. Viewport
+reflow assertions now retry while mobile styles settle. One existing
+accessibility-dialog check remains failing: at 200% text and 320 × 740, the
+dialog header/footer intercept clicks on Smaller text. The accessibility
+dialog implementation is unchanged. An initially unavailable CMS WhatsApp link
+passed on rerun. No live enquiry or provider-account change was made.
+
 **Campaign exception, 1 December 2026:** `/ads/bis-certification` and `/thank-you`
 now have a direct, server-rendered GTM bootstrap that loads independently of
 consent. All other routes retain the isolated behavior documented below.
@@ -23,7 +40,8 @@ configuration was performed.
 
 No GTM/Meta script, tracking frame, analytics globals, pixel or optional player is
 created before the relevant permission. Accept All saves all optional categories;
-Reject All saves all off; custom choices remain independently editable. A mixed
+Saving all unchecked choices in Customize Preferences saves all off; custom
+choices remain independently editable. A mixed
 container is intentionally blocked for analytics-only or marketing-only choices,
 because its independently managed tags cannot safely be assigned one purpose.
 

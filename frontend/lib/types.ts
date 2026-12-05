@@ -617,7 +617,8 @@ export type ContactPageContent = PageChromeContent & {
 export type LegalPageSlug =
   | "privacy-policy"
   | "terms-and-conditions"
-  | "purchase-and-billing";
+  | "purchase-and-billing"
+  | "cookie-policy";
 
 /** A text leaf supported by Strapi's Blocks editor and the legal renderer. */
 export type LegalTextNode = {
@@ -675,7 +676,7 @@ export type LegalSection = {
 };
 
 /**
- * Editor-managed content for the three fixed footer/legal routes. Rich text is
+ * Editor-managed content for the fixed footer/legal routes. Rich text is
  * deliberately constrained to semantic legal prose rather than a page builder.
  */
 export type LegalPageData = {

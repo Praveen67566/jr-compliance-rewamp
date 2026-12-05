@@ -1,4 +1,5 @@
 import { SitePageShell } from "@/components/site-page-shell";
+import { PrivacyPreferencesButton } from "@/components/privacy/privacy-provider";
 import type { LegalPageContent } from "@/lib/types";
 
 import styles from "./privacy-policy.module.css";
@@ -46,6 +47,11 @@ export function PrivacyPolicyContent({ content }: { content: LegalPageContent })
           <h1 id="legal-page-title" className={styles.title}>{content.title}</h1>
           {updatedDate ? (
             <p className={styles.updated}>Last updated <time dateTime={content.updatedAt}>{updatedDate}</time></p>
+          ) : null}
+          {content.slug === "cookie-policy" ? (
+            <div className="mt-6 inline-flex rounded-xl border border-sky/30 bg-navy-800/70 px-3 text-sky">
+              <PrivacyPreferencesButton />
+            </div>
           ) : null}
         </div>
       </header>

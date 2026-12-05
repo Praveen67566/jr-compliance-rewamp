@@ -28,6 +28,7 @@ export const fallbackHomepage: HomepageContent = {
       { label: "Privacy Policy", href: "/privacy-policy" },
       { label: "Terms and Conditions", href: "/terms-and-conditions" },
       { label: "Purchase and Billing", href: "/purchase-and-billing" },
+      { label: "Cookie Policy", href: "/cookie-policy" },
     ],
     leadForm: {
       enabled: true,

@@ -275,6 +275,7 @@ export const initialSite = {
     sameTab("Privacy Policy", "/privacy-policy"),
     sameTab("Terms and Conditions", "/terms-and-conditions"),
     sameTab("Purchase and Billing", "/purchase-and-billing"),
+    sameTab("Cookie Policy", "/cookie-policy"),
   ],
   legalNotices: [
     {

@@ -2,7 +2,7 @@ import type { OptionalCategory, PrivacyRegion } from "@/lib/types";
 
 export const privacyCopy = {
   title: "Your privacy choices",
-  description: "Optional analytics, external media and marketing stay off until you allow them. You can change or withdraw permission at any time. Essential navigation and inquiry forms work without optional tracking.",
+  description: "Optional analytics, external media and marketing stay off until you allow them. You can change or withdraw permission at any time. Essential navigation and inquiry forms work without optional tracking. Choose Customize Preferences to decline optional features or select what you allow.",
   regions: {
     unknown: "We use opt-in privacy controls because your region is unavailable.",
     "eea-uk": "Optional features require your permission. You can withdraw it at any time.",

@@ -35,7 +35,11 @@ test("no consent, rejection, acceptance and returning visits gate all optional r
   await page.goto("/contact-us");
   await expect(page.getByRole("button", { name: "Accept All", exact: true })).toBeVisible();
   expect(requests).toEqual([]);
-  await page.getByRole("button", { name: "Reject All", exact: true }).click();
+  const banner = page.getByRole("region", { name: "Your privacy choices" });
+  await expect(banner.getByRole("button")).toHaveCount(2);
+  await expect(banner.getByRole("link", { name: "Cookie policy", exact: true })).toHaveAttribute("href", "/cookie-policy");
+  await page.getByRole("button", { name: "Customize Preferences", exact: true }).click();
+  await page.getByRole("button", { name: "Save preferences", exact: true }).click();
   expect(await saved(page)).toMatchObject({ version: 2, region: "unknown", revision: "2", analytics: false, marketing: false, preferences: false });
   await page.reload();
   await expect(page.getByRole("button", { name: "Privacy preferences", exact: true })).toBeVisible();

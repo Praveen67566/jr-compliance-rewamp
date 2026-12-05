@@ -74,7 +74,8 @@ test("GTM waits for both categories, stays isolated and is destroyed on withdraw
     if (request.url().includes("googletagmanager.com/gtm.js")) requests.push(request.url());
   });
   await page.goto("/contact-us");
-  await page.getByRole("button", { name: "Reject All", exact: true }).click();
+  await page.getByRole("button", { name: "Customize Preferences", exact: true }).click();
+  await page.getByRole("button", { name: "Save preferences", exact: true }).click();
   await page.reload();
   await page.getByRole("button", { name: "Privacy preferences", exact: true }).click();
   await page.getByRole("checkbox", { name: /^Analytics/ }).check();
@@ -235,7 +236,8 @@ test("reject, GPC, unavailable storage and consent dialog accessibility", async 
     Object.defineProperty(window, "localStorage", { get() { throw new Error("Storage disabled"); } });
   });
   await fixture(page);
-  await page.getByRole("button", { name: "Reject All", exact: true }).click();
+  await page.getByRole("button", { name: "Customize Preferences", exact: true }).click();
+  await page.getByRole("button", { name: "Save preferences", exact: true }).click();
   await expect(page.getByTestId("starts")).toHaveText("0");
   await page.getByRole("button", { name: "Privacy preferences", exact: true }).click();
   await expect(page.getByRole("checkbox", { name: /^External media/ })).toBeDisabled();
@@ -332,7 +334,8 @@ test("campaign modal is visitor initiated and restores focus; WhatsApp preview d
 
 test("toolbar persists enlargement, contrast and motion; reset restores defaults", async ({ page }) => {
   await page.goto("/privacy-policy");
-  await page.getByRole("button", { name: "Reject All", exact: true }).click();
+  await page.getByRole("button", { name: "Customize Preferences", exact: true }).click();
+  await page.getByRole("button", { name: "Save preferences", exact: true }).click();
   await page.getByRole("button", { name: "Accessibility", exact: true }).click();
   for (let index = 0; index < 4; index++) await page.getByRole("button", { name: "Larger text", exact: true }).click();
   await page.getByRole("button", { name: "High contrast", exact: true }).click();
@@ -398,12 +401,12 @@ for (const path of ["/", "/about-us", "/careers", "/privacy-policy", "/corporate
     const results = await new AxeBuilder({ page }).withTags(["wcag2a", "wcag2aa", "wcag21aa", "wcag22aa"]).analyze();
     expect(results.violations).toEqual([]);
     await page.setViewportSize({ width: 320, height: 740 });
-    expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
+    await expect.poll(() => page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
     const mobile = await new AxeBuilder({ page }).withTags(["wcag2a", "wcag2aa", "wcag21aa", "wcag22aa"]).analyze();
     expect(mobile.violations).toEqual([]);
     await page.evaluate(() => localStorage.setItem("jr-accessibility-v1", JSON.stringify({ textScale: 200, highContrast: false, reduceMotion: true })));
     await page.reload();
     await expect(page.locator("html")).toHaveAttribute("data-text-enlarged", "true");
-    expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
+    await expect.poll(() => page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
   });
 }

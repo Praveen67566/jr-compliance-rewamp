@@ -34,10 +34,11 @@ Global HTML files informed structure only; no page copy, fallback, seed,
 initial record, Webflow UI, or remote media URL is bundled.
 
 One dedicated fixed `legal-page` collection owns `/privacy-policy`,
-`/terms-and-conditions`, and `/purchase-and-billing`. These records reuse the
-existing `shared.legal-notice` component, mirror the approved legacy wording in
-typed frontend fallback data and a historical CMS JSON source, and do not widen
-the model into a generic page builder.
+`/terms-and-conditions`, `/purchase-and-billing`, and `/cookie-policy`. These
+records reuse the existing `shared.legal-notice` component. The first three keep
+their approved legacy wording; Cookie Policy uses original copy reflecting the
+active frontend. All four have typed frontend fallbacks and a matching CMS JSON
+mirror without widening the model into a generic page builder.
 
 The committed schema contains five single types, thirty-seven collection types,
 and sixty-six components: forty-two content types in total. Nineteen of the
@@ -212,32 +213,46 @@ determine which entries appear on that route.
 ### `legal-page` — API: `api::legal-page.legal-page`
 
 Exactly one published record is allowed for each fixed footer route:
-`/privacy-policy`, `/terms-and-conditions`, and `/purchase-and-billing`. This is
+`/privacy-policy`, `/terms-and-conditions`, `/purchase-and-billing`, and
+`/cookie-policy`. This is
 a dedicated legal-content contract, not a generic page builder or dynamic
 zone.
 
 | Field | Strapi field | Rules |
 | --- | --- | --- |
 | `title` | Short text | Required; public H1 and CMS record name |
-| `slug` | UID from `title` | Required; must match exactly `privacy-policy`, `terms-and-conditions`, or `purchase-and-billing` |
+| `slug` | UID from `title` | Required; must match exactly `privacy-policy`, `terms-and-conditions`, `purchase-and-billing`, or `cookie-policy` |
 | `eyebrow` | Short text | Required; short label above the H1 |
 | `introduction` | Rich Text (Blocks) | Optional; ordered introductory paragraphs and links before the first section |
 | `sections` | Repeatable `shared.legal-notice` | Required, minimum one; editor order controls the section/anchor order, while each component preserves its heading and Blocks body |
 | `seo` | `shared.seo` | Required; metadata, canonical URL, optional share image, and indexing choice |
-| `sortOrder` | Integer, `0` to `2` | Required; Privacy Policy `0`, Terms and Conditions `1`, Purchase and Billing `2` |
+| `sortOrder` | Integer, `0` to `3` | Required; Privacy Policy `0`, Terms and Conditions `1`, Purchase and Billing `2`, Cookie Policy `3` |
 
 The approved content exists in matching order in
 `frontend/data/legal-pages-fallback.ts` and the historical CMS mirror
 `cms/src/seed/legal-pages.json`. The normal bootstrap does not seed or backfill
 these records into the active PostgreSQL database. After deploying the schema,
-review and create/publish the three records through Content Manager, or import
+review and create/publish the four records through Content Manager, or import
 them through the reviewed Strapi `content,files` transfer workflow after the
-required backups. Until then, the three frontend routes use their typed
+required backups. Until then, the four frontend routes use their typed
 fallback records.
 
+The Cookie Policy is original JR Compliance copy in
+`frontend/data/cookie-policy-fallback.ts`, included by the shared legal fallback
+registry and mirrored as the fourth record in the CMS JSON. It covers the actual
+consent/accessibility storage, optional providers, campaign-page GTM exception,
+and existing preference/withdrawal controls. `/cookie-policy` uses the current
+legal renderer and offers the existing Privacy preferences button. The initial
+banner offers only Accept All and Customize Preferences; declining all optional
+features remains possible by saving the default unchecked categories inside
+Customize Preferences. No consent logic, version, tracking or campaign flow changes.
+The policy is linked from the banner and preference dialog, and is included in
+the fallback/footer link mirror and sitemap. Existing published CMS footer links
+remain editor-managed; editors can add Cookie Policy without changing other links.
+
 Site Setting bootstrap migration is separate from record creation. It replaces
-the exact original three `#legal` footer-link signature with the three internal
-routes above, and only when no editor has a pending Site Setting draft. Any
+the exact original three `#legal` footer-link signature with the default internal
+legal links above, and only when no editor has a pending Site Setting draft. Any
 customized or partially migrated legal-link list is preserved.
 
 ### `company-registration-page` — API: `api::company-registration-page.company-registration-page`
@@ -956,7 +971,7 @@ GET /api/home-page?status=published
 GET /api/about-page?status=published
 GET /api/careers-page?status=published
 GET /api/contact-page?status=published
-GET /api/legal-pages?filters[slug][$eq]=<privacy-policy|terms-and-conditions|purchase-and-billing>&status=published
+GET /api/legal-pages?filters[slug][$eq]=<privacy-policy|terms-and-conditions|purchase-and-billing|cookie-policy>&status=published
 GET /api/company-registration-pages?filters[slug][$eq]=<slug>&status=published
 GET /api/mca-service-pages?filters[slug][$eq]=<slug>&status=published
 GET /api/import-export-service-pages?filters[slug][$eq]=<slug>&status=published
