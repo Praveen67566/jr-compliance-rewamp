@@ -321,7 +321,16 @@ After HTTPS works for every required subdomain, add HSTS to the generated TLS
 server blocks. Keep a tested Content-Security-Policy at the edge that permits
 the selected CMS/media origin. When any service record includes YouTube videos,
 the policy must also include `frame-src https://www.youtube-nocookie.com` for
-the privacy-enhanced embeds. The loopback webhook configuration above means
+the privacy-enhanced embeds. Browser contact-click measurement also requires
+`connect-src` to permit `https://testhook.jrcompliance.com`; retain the existing
+sources rather than using a wildcard. Both the `www` and apex production origins
+are allowed by the collector's CORS policy; localhost is not, so local browser
+tests intercept its requests. After deploying, click the shared call and floating
+WhatsApp icons once, confirm POST `201` responses, and match their response IDs
+to the dashboard rows. An OPTIONS `204` alone does not verify event storage.
+Apply the generic contact-measurement disclosure from the Cookie Policy fallback
+to any published Strapi Cookie Policy record; the historical seed mirror does not
+backfill existing records. The loopback webhook configuration above means
 external `POST /api/revalidate` requests are denied by Nginx; if the CMS moves
 off-host, remove that denial only after adding strict edge rate limiting.
 The `/api/leads` edge limit is required in production. Its application-level

@@ -240,12 +240,17 @@ fallback records.
 The Cookie Policy is original JR Compliance copy in
 `frontend/data/cookie-policy-fallback.ts`, included by the shared legal fallback
 registry and mirrored as the fourth record in the CMS JSON. It covers the actual
-consent/accessibility storage, optional providers, campaign-page GTM exception,
-and existing preference/withdrawal controls. `/cookie-policy` uses the current
+consent/accessibility storage, necessary contact-link measurement and tab-session
+campaign attribution, optional providers, campaign-page GTM exception, and existing
+preference/withdrawal controls. Contact-link measurement uses generic visitor-facing
+wording and is always on independently of optional consent and GPC. `/cookie-policy` uses the current
 legal renderer and offers the existing Privacy preferences button. The initial
 banner offers only Accept All and Customize Preferences; declining all optional
 features remains possible by saving the default unchecked categories inside
-Customize Preferences. No consent logic, version, tracking or campaign flow changes.
+Customize Preferences. Existing optional-consent logic, version, and campaign flows
+are unchanged. The historical mirror does not update published CMS records; when
+deploying, apply the same contact-measurement wording to any published Cookie Policy
+record through Content Manager.
 The policy is linked from the banner and preference dialog, and is included in
 the fallback/footer link mirror and sitemap. The shared frontend mapper adds the
 fallback Cookie Policy link when a published CMS footer still omits it. Existing

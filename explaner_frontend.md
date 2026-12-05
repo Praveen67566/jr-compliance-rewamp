@@ -207,6 +207,16 @@ publication and release-environment checks remain pending; see the
 
 ## Shared components
 
+`frontend/components/contact-tracking.tsx` and `frontend/lib/contact-tracking.ts`
+: A root client initializer retains the first landing URL's three supported UTM
+  fields in `jr-contact-attribution` session storage, with an in-memory fallback.
+  The standard shared header call icon and dismissible floating WhatsApp link
+  send one background JSON contact-click event per activation without delaying
+  the link. Call placement follows the shared 980px mobile breakpoint; footer,
+  body and custom campaign-header links are excluded. This is an always-on
+  Necessary feature, separate from existing optional Google/Meta consent.
+  Visitor-facing privacy copy uses generic contact-link measurement wording.
+
 `frontend/components/site-page-shell.tsx`
 : Shared page wrapper. Adds the page's optional, safely serialized CMS JSON-LD,
   `SiteHeader`, page content, and `SiteFooter`.

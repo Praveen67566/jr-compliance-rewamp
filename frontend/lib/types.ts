@@ -1,6 +1,35 @@
 /** Browser target after converting Strapi's same_tab/new_tab enum. */
 export type LinkTarget = "_self" | "_blank";
 
+export type ContactAttribution = {
+  utm_source?: string;
+  utm_medium?: string;
+  utm_campaign?: string;
+};
+
+export type ContactClickTarget =
+  | { channel: "call"; buttonLocation: "navbar" | "navbar_mobile" }
+  | { channel: "whatsapp"; buttonLocation: "floating_widget" };
+
+type ContactClickMetadata = ContactAttribution & {
+  page_url: string;
+  pathname: string;
+};
+
+export type ContactClickPayload = {
+  page_name: string;
+  text: string;
+} & (
+  | { event_info: "call_click"; metadata: ContactClickMetadata & {
+    button_location: "navbar" | "navbar_mobile";
+    phone_number: string;
+  } }
+  | { event_info: "whatsapp_click"; metadata: ContactClickMetadata & {
+    button_location: "floating_widget";
+    whatsapp_number: string;
+  } }
+);
+
 export type Link = {
   label: string;
   href: string;

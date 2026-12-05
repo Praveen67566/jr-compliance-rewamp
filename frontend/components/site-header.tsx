@@ -3,6 +3,7 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 
 import { linkTargetProps } from "@/lib/link-props";
+import { trackContactClick } from "@/lib/contact-tracking";
 import type { NavigationCategory, NavigationItem, SiteSettings } from "@/lib/types";
 
 type SiteHeaderProps = {
@@ -437,7 +438,10 @@ export function SiteHeader({ navigation, site }: SiteHeaderProps) {
             className="group flex h-10 shrink-0 items-center gap-2 rounded-full border border-cobalt-700/20 bg-ice/90 px-2.5 text-navy-950 shadow-[inset_0_1px_rgba(255,255,255,0.9),0_6px_14px_rgba(3,15,43,0.1)] transition-[background-color,border-color,box-shadow,transform] duration-200 hover:border-electric/45 hover:bg-cloud hover:shadow-[0_8px_18px_rgba(3,15,43,0.14)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-electric motion-safe:hover:-translate-y-0.5 max-[1100px]:size-10 max-[1100px]:justify-center max-[1100px]:p-0"
             href={site.phoneHref}
             aria-label={`Call ${site.phone}`}
-            onClick={closeAll}
+            onClick={(event) => {
+              trackContactClick({ channel: "call", buttonLocation: window.matchMedia("(max-width: 980px)").matches ? "navbar_mobile" : "navbar" }, event.currentTarget);
+              closeAll();
+            }}
           >
             <span
               aria-hidden="true"

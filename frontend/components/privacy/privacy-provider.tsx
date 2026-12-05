@@ -194,7 +194,7 @@ export function PrivacyProvider({ children }: { children: ReactNode }) {
           <p className="mb-4 mt-0 text-sm leading-relaxed text-ice/85">{privacyCopy.regions[policy.region]}</p>
           <div className="mb-4 flex flex-wrap items-start gap-3 rounded-xl border border-sky/25 bg-sky/5 p-3">
             <PreferenceIcon name="lock" className="mt-0.5 size-4 shrink-0 text-sky" />
-            <span className="min-w-0 flex-1"><span className="block text-sm font-semibold text-cloud">Necessary features</span><span className="mt-1 block text-xs leading-relaxed text-ice/80">Navigation, inquiry forms and saving your choices.</span></span>
+            <span className="min-w-0 flex-1"><span className="block text-sm font-semibold text-cloud">Necessary features</span><span className="mt-1 block text-xs leading-relaxed text-ice/80">{privacyCopy.necessaryDescription}</span></span>
             <span className="shrink-0 rounded-full border border-sky/30 px-2 py-1 text-[0.625rem] font-bold uppercase tracking-wide text-sky">Always on</span>
           </div>
           {gpc ? <p className="mb-4 rounded-xl border border-sky/40 bg-sky/10 p-3 text-sm leading-relaxed text-ice" id={`${fieldId}-gpc`}>Global Privacy Control is active. External media and marketing stay off to respect your browser's privacy signal.</p> : null}

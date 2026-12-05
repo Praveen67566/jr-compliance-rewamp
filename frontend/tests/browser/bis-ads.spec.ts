@@ -4,6 +4,7 @@ import { bisAdsPage } from "../../data/bis-ads-fallback";
 
 test.beforeEach(async ({ page }) => {
   // Keep optional vendors and test enquiries on this machine.
+  await page.route("https://testhook.jrcompliance.com/**", (route) => route.fulfill({ status: 201, json: { id: "test-contact-click" } }));
   await page.route("https://www.googletagmanager.com/**", (route) => route.fulfill({ contentType: "text/javascript", body: "" }));
   await page.route("https://connect.facebook.net/**", (route) => route.fulfill({ contentType: "text/javascript", body: "" }));
   await page.addInitScript(() => localStorage.setItem("jr-consent", JSON.stringify({ version: 2, region: "unknown", revision: "2", updatedAt: new Date().toISOString(), preferences: false, analytics: false, marketing: false })));

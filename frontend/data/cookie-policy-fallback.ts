@@ -33,9 +33,9 @@ export const cookiePolicyFallback: LegalPageData = {
       title: "Why we use these technologies",
       body: [
         list(
-          "Necessary functions: remember your privacy and accessibility choices and support the operation of the website.",
+          "Necessary functions: support navigation and inquiry forms, remember your privacy and accessibility choices, and record contact-link clicks.",
           "Optional preferences: remember additional personalisation choices when a supported feature is available and you allow it.",
-          "Analytics: understand visits and interactions with service pages and contact options, and assess website performance.",
+          "Analytics: understand visits and interactions with service pages, and assess website performance.",
           "External media and marketing: display embedded YouTube videos and support permitted advertising and campaign measurement.",
         ),
         paragraph("Browsing service information and submitting an enquiry do not require you to accept optional categories. Details of the existing advertising-page behaviour are set out separately below."),
@@ -47,9 +47,17 @@ export const cookiePolicyFallback: LegalPageData = {
         list(
           "jr-consent — first-party local storage that remembers your optional category choices, when they were saved, the consent version and a broad region used by the privacy controls. It does not contain your name, email address or telephone number.",
           "jr-accessibility-v1 — first-party local storage that remembers accessibility settings you choose, such as text size, contrast, reduced motion and accessibility profiles. These settings are treated as necessary to provide the experience you request.",
+          "jr-contact-attribution — first-party session storage that remembers only utm_source, utm_medium and utm_campaign from your initial landing URL for contact-link measurement. Empty campaign fields are omitted. This snapshot lasts for the current browser tab and is not replaced when you navigate or reload.",
         ),
-        paragraph("These records do not have a browser-set cookie expiry. They remain until cleared or replaced. A saved privacy choice is rechecked against the current consent settings; the site can ask you to choose again when the policy version or applicable regional settings change, or when a configured renewal period expires."),
+        paragraph("The local-storage records do not have a browser-set cookie expiry. They remain until cleared or replaced. The contact-attribution session-storage record ends with the browser tab's session. A saved privacy choice is rechecked against the current consent settings; the site can ask you to choose again when the policy version or applicable regional settings change, or when a configured renewal period expires."),
         paragraph("If browser storage is blocked, privacy choices can apply for the current visit but may not be remembered after a reload. Clearing site data also removes saved accessibility settings."),
+      ],
+    },
+    {
+      title: "Necessary contact-link measurement",
+      body: [
+        paragraph("Clicking the shared header call icon or floating WhatsApp button sends a contact-click record containing the button label, current page name and URL, pathname, button placement, the JR Compliance contact number linked by the button, and any retained campaign fields. These records measure clicks, not connected calls or sent WhatsApp messages."),
+        paragraph("Contact-link measurement and its tab-session attribution storage are Necessary features that remain on before you make an optional privacy choice and after rejection or withdrawal. Global Privacy Control continues to restrict optional marketing; it does not switch off this contact-link measurement. If browser storage is unavailable, campaign fields are retained in memory for the current page and client-side navigation only."),
       ],
     },
     {
