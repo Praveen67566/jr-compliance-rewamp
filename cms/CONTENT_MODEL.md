@@ -247,8 +247,10 @@ banner offers only Accept All and Customize Preferences; declining all optional
 features remains possible by saving the default unchecked categories inside
 Customize Preferences. No consent logic, version, tracking or campaign flow changes.
 The policy is linked from the banner and preference dialog, and is included in
-the fallback/footer link mirror and sitemap. Existing published CMS footer links
-remain editor-managed; editors can add Cookie Policy without changing other links.
+the fallback/footer link mirror and sitemap. The shared frontend mapper adds the
+fallback Cookie Policy link when a published CMS footer still omits it. Existing
+CMS links retain their copy and order, and a CMS Cookie Policy link is preserved
+without adding a duplicate.
 
 Site Setting bootstrap migration is separate from record creation. It replaces
 the exact original three `#legal` footer-link signature with the default internal

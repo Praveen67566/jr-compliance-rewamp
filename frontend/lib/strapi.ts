@@ -935,6 +935,15 @@ function mapPageChrome(fallback: PageChromeContent, rawSettings: unknown): PageC
   const legalNotices = mapLegalNotices(settings.legalNotices);
   const loginButtonHref = text(settings.loginButtonHref);
   const loginButtonEnabled = boolean(settings.loginButtonEnabled) === true;
+  const legalLinks = asArray(settings.legalLinks).length
+    ? asArray(settings.legalLinks).map((item, index) =>
+        link(item, fallback.site.legalLinks[index] ?? fallback.site.legalLinks[0]),
+      )
+    : fallback.site.legalLinks;
+  const cookiePolicyLink = fallback.site.legalLinks.find(({ href }) => href === "/cookie-policy");
+  const hasCookiePolicyLink = legalLinks.some(
+    ({ href }) => href.split(/[?#]/)[0].replace(/\/+$/, "") === "/cookie-policy",
+  );
 
   return {
     site: {
@@ -965,11 +974,9 @@ function mapPageChrome(fallback: PageChromeContent, rawSettings: unknown): PageC
       footerTagline: text(settings.footerTagline) ?? fallback.site.footerTagline,
       copyrightText: text(settings.copyrightText) ?? fallback.site.copyrightText,
       leadForm: mapLeadFormSettings(settings.leadForm, fallback.site.leadForm),
-      legalLinks: asArray(settings.legalLinks).length
-        ? asArray(settings.legalLinks).map((item, index) =>
-            link(item, fallback.site.legalLinks[index] ?? fallback.site.legalLinks[0]),
-          )
-        : fallback.site.legalLinks,
+      legalLinks: cookiePolicyLink && !hasCookiePolicyLink
+        ? [...legalLinks, cookiePolicyLink]
+        : legalLinks,
       socialLinks: mapSocialLinks(settings.socialLinks, fallback.site.socialLinks),
     },
     navigation: mapNavigation(settings.headerMenu, fallback.navigation),
