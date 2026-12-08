@@ -1,7 +1,9 @@
 import { createHmac, timingSafeEqual } from "node:crypto";
 
 import { revalidateTag } from "next/cache";
+import { after } from "next/server";
 
+import { purgeCloudflareCache } from "@/lib/cloudflare-cache.cjs";
 import {
   strapiCacheTagBySlug,
   type RevalidatableContentSlug,
@@ -88,6 +90,18 @@ export async function POST(request: Request) {
     // Next 16 requires a profile. Webhooks need the next request to fetch fresh content.
     revalidateTag(tag, { expire: 0 });
   }
+
+  // Next flushes queued tag invalidations as this handler completes. Purge
+  // after the response so the edge cannot refill ahead of that invalidation,
+  // and Cloudflare latency/failure never holds up the CMS publishing response.
+  after(async () => {
+    const result = await purgeCloudflareCache();
+    if (result.status === "failed") {
+      console.warn(`[Cloudflare] FAILED after CMS revalidation: ${result.message}`);
+    } else if (result.status === "success") {
+      console.info(`[Cloudflare] ${result.message}`);
+    }
+  });
 
   return Response.json({ revalidated: true, tags });
 }

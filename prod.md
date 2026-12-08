@@ -451,6 +451,13 @@ signed publish/update/unpublish/delete/media notification to
 the HMAC before invalidating them. A failed notification does not block a
 publish because the frontend also refreshes content on its 60-second interval.
 
+For Cloudflare, configure the three server-only `CLOUDFLARE_*` values in the
+frontend environment. Successful CMS revalidation also purges the configured
+frontend hostnames; failures are logged without blocking publication. Next.js
+ISR alone does not clear a stale Cloudflare object after an edge purge failure.
+See [Cloudflare purging and Windows PM2 deployments](maintenance-guides/cloudflare-cache-purging.md)
+for the one-time configuration and Windows post-restart health-check hook.
+
 ### Routine server update
 
 Not every change needs a server deployment. Choose the smallest correct path:
@@ -556,6 +563,24 @@ must be present before rebuilding the frontend. For a CMS port change, update
 the PM2 port, Nginx upstream, and `NEXT_REVALIDATE_URL` together. For an Nginx
 change, run `sudo nginx -t` and reload Nginx only when that validation succeeds.
 Do not delete the previous release until the launch-validation checks pass.
+
+If Cloudflare purging is configured, run the shared purge command **after**
+the frontend restart and a successful origin health check. On the Linux
+release layout above, the final frontend deployment step is:
+
+```bash
+if [ "$(curl --silent --show-error --max-time 10 --output /dev/null --write-out '%{http_code}' http://127.0.0.1:8123/)" = 200 ]; then
+  node /srv/jr-compliance-releases/current/frontend/scripts/purge-cloudflare-cache.cjs
+else
+  echo 'Frontend health check FAILED; Cloudflare purge was not attempted.' >&2
+  exit 1
+fi
+```
+
+The command prints the purge result and returns nonzero on failure. For
+Windows, call `scripts/purge-cloudflare-cache.ps1` after `pm2 restart`; it
+includes the origin health check. See the linked Windows guide for exact
+commands. A failed purge does not roll back the running frontend.
 
 ## Launch validation
 

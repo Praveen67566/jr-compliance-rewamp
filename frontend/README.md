@@ -238,6 +238,12 @@ publish events use `jr-global-country-pages` and
 accepts only known tags, and the 60-second fetch revalidation remains a fallback
 if a webhook notification fails.
 
+Optionally configure `CLOUDFLARE_ZONE_ID`, `CLOUDFLARE_API_TOKEN` and
+`CLOUDFLARE_PURGE_HOSTNAMES` on the frontend to purge its Cloudflare hostnames
+after Next.js invalidation. Cloudflare failures are logged without failing
+publishing; leaving all three unset keeps the existing Next.js behavior.
+See the [Cloudflare setup and Windows PM2 deployment steps](../maintenance-guides/cloudflare-cache-purging.md).
+
 Do not import legacy Webflow styles, scripts, or markup. Use the matching file
 under `../site/` only to verify approved content and media, then build original
 components. The visual contract for every new route is `../theme.md`.
