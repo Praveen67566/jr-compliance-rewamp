@@ -1,5 +1,7 @@
 import type { HomepageContent, NavigationCategory } from "@/lib/types";
 
+export const defaultFooterSecurityHeading = "We take security seriously.";
+
 const navigationCategory = (title: string, links: readonly (readonly [string, string])[]): NavigationCategory => ({
   title,
   links: links.map(([label, href]) => ({ label, href })),

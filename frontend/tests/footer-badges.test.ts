@@ -43,10 +43,10 @@ describe("CMS-managed footer badges", () => {
   it("renders nothing when empty and accessible badge images when populated", () => {
     const footer = source("frontend/components/site-footer.tsx");
 
-    assert.match(footer, /footer\.footerBadges\.length \? \(/);
+    assert.match(footer, /index === badgeGroupIndex && footer\.footerBadges\.length \? \(/);
     assert.match(footer, /aria-label="Certifications and recognitions"/);
-    assert.match(footer, /<img src=\{badge\.src\} alt=\{badge\.alt\} loading="lazy" \/>/);
-    assert.ok(footer.indexOf("footer-bottom\"") < footer.indexOf("footer.footerBadges.length"));
-    assert.ok(footer.indexOf("footer.footerBadges.length") < footer.indexOf("footer-bottom-identity"));
+    assert.match(footer, /src=\{badge\.src\} alt=\{badge\.alt\} loading="lazy" \/>/);
+    assert.ok(footer.indexOf("footer.footerBadges.length") < footer.indexOf('className="footer-disclaimer'));
+    assert.ok(footer.indexOf("footer.footerBadges.length") < footer.indexOf('className="footer-bottom"'));
   });
 });

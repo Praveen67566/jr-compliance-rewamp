@@ -269,30 +269,6 @@
   margin-bottom: 0;
 }
 
-.footer-badges {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 10px;
-  list-style: none;
-  margin: 0;
-  padding: 0;
-}
-
-.footer-badge {
-  align-items: center;
-  display: flex;
-  height: 48px;
-  justify-content: center;
-}
-
-.footer-badge img {
-  height: auto;
-  max-height: 42px;
-  max-width: 76px;
-  object-fit: contain;
-  width: auto;
-}
-
 .footer-bottom {
   align-items: center;
   border-top: 1px solid rgba(145, 214, 255, 0.18);

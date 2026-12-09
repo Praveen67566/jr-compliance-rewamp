@@ -146,7 +146,7 @@ export function Hero({ hero, leadForm, pageTitle, showConsultationForm = true }:
             {hero.primaryCta.label} <span aria-hidden="true">↗</span>
           </a>
           <a className="hero-scroll-cue" href="#services">
-            <span className="scroll-dot" /> Explore services
+            <span className="scroll-dot" /> Explore Compliance Solutions
           </a>
         </div>
 

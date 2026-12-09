@@ -1,6 +1,7 @@
 import { linkTargetProps } from "@/lib/link-props";
 import { PrivacyPreferencesButton } from "@/components/privacy/privacy-provider";
 import { AccessibilityPreferencesButton } from "@/components/accessibility/accessibility-toolbar";
+import { defaultFooterSecurityHeading } from "@/data/homepage-fallback";
 import type { FooterLinkGroup, HomepageContent } from "@/lib/types";
 
 type SiteFooterProps = Pick<HomepageContent, "site" | "footer">;
@@ -16,6 +17,8 @@ export function SiteFooter({ site, footer }: SiteFooterProps) {
         { title: "Featured services", links: footer.featuredLinks },
         { title: "Popular Services", links: footer.popularServices },
       ];
+  const popularGroupIndex = linkGroups.findIndex((group) => group.title.toLowerCase().includes("popular"));
+  const badgeGroupIndex = popularGroupIndex >= 0 ? popularGroupIndex : Math.min(1, linkGroups.length - 1);
   const legalNotices = footer.legalNotices?.length
     ? footer.legalNotices
     : [{ title: "Disclaimer", body: footer.disclaimer.join("\n\n") }];
@@ -96,6 +99,34 @@ export function SiteFooter({ site, footer }: SiteFooterProps) {
                   >
                     {links}
                   </div>
+                  {index === badgeGroupIndex && footer.footerBadges.length ? (
+                    <section
+                      className="footer-security mt-7 min-w-0 text-left min-[1101px]:mt-8"
+                      aria-labelledby="footer-security-heading"
+                    >
+                      <h3
+                        id="footer-security-heading"
+                        className="mb-3 font-sans text-base font-semibold! leading-snug text-cloud"
+                      >
+                        {defaultFooterSecurityHeading}
+                      </h3>
+                      <ul
+                        className="footer-badges m-0 flex list-none flex-wrap items-center gap-4 p-0 min-[1101px]:flex-nowrap max-[560px]:grid max-[560px]:grid-cols-2"
+                        aria-label="Certifications and recognitions"
+                      >
+                        {footer.footerBadges.map((badge, badgeIndex) => (
+                          <li
+                            className="footer-badge flex h-16 min-w-0 max-w-full items-center justify-center min-[1101px]:h-18"
+                            key={`${badge.src}-${badgeIndex}`}
+                          >
+                            <img
+                              className="h-full w-auto object-contain"
+                              src={badge.src} alt={badge.alt} loading="lazy" />
+                          </li>
+                        ))}
+                      </ul>
+                    </section>
+                  ) : null}
                 </div>
               );
             })}
@@ -119,15 +150,6 @@ export function SiteFooter({ site, footer }: SiteFooterProps) {
         </div>
 
         <div className="footer-bottom">
-          {footer.footerBadges.length ? (
-            <ul className="footer-badges" aria-label="Certifications and recognitions">
-              {footer.footerBadges.map((badge, index) => (
-                <li className="footer-badge" key={`${badge.src}-${index}`}>
-                  <img src={badge.src} alt={badge.alt} loading="lazy" />
-                </li>
-              ))}
-            </ul>
-          ) : null}
           <div className="footer-bottom-identity">
             <span>{site.copyrightText}</span>
           </div>
