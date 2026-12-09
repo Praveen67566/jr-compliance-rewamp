@@ -9,6 +9,7 @@ import type { StickyBarContent, StickyBarPoint } from "@/lib/types";
 
 type StickyCtaBarProps = {
   content: StickyBarContent;
+  servicePage?: boolean;
 };
 
 const REVEAL_SCROLL_OFFSET = 240;
@@ -78,7 +79,7 @@ function ServiceShield({ icon }: { icon?: string }) {
 }
 
 /** CMS-managed bottom CTA that enters once the reader has begun scrolling. */
-export function StickyCtaBar({ content }: StickyCtaBarProps) {
+export function StickyCtaBar({ content, servicePage = false }: StickyCtaBarProps) {
   const barRef = useRef<HTMLElement>(null);
   const [isVisible, setIsVisible] = useState(false);
   const [isCompact, setIsCompact] = useState(false);
@@ -174,7 +175,7 @@ export function StickyCtaBar({ content }: StickyCtaBarProps) {
       aria-label={content.title}
       onFocusCapture={() => setIsRotationStopped(true)}
       ref={barRef}
-      className={`sticky-cta-bar fixed inset-x-0 bottom-0 z-30 isolate border-b-2 border-t border-b-cobalt-700 border-t-cobalt-600/25 bg-[linear-gradient(110deg,var(--blue-ice),var(--blue-cloud)_42%,var(--blue-ice))] text-navy-950 shadow-[0_-10px_36px_rgba(3,19,47,0.12)] transition-[transform,opacity,visibility] duration-500 ease-[cubic-bezier(.22,1,.36,1)] motion-reduce:transition-none min-[821px]:rounded-b-xl min-[821px]:border-b-0 min-[821px]:border-t-sky/35 min-[821px]:bg-[linear-gradient(100deg,var(--blue-navy-950),var(--blue-navy-700)_28%,var(--blue-cobalt-700)_70%,var(--blue-electric))] min-[821px]:text-ice ${
+      className={`sticky-cta-bar fixed inset-x-0 bottom-0 z-30 isolate border-b-2 border-t border-b-cobalt-700 border-t-cobalt-600/25 bg-[linear-gradient(110deg,var(--blue-ice),var(--blue-cloud)_42%,var(--blue-ice))] text-navy-950 shadow-[0_-10px_36px_rgba(3,19,47,0.12)] transition-[transform,opacity,visibility] duration-500 ease-[cubic-bezier(.22,1,.36,1)] motion-reduce:transition-none min-[821px]:border-b-0 min-[821px]:border-t-sky/35 min-[821px]:bg-[linear-gradient(100deg,var(--blue-navy-950),var(--blue-navy-700)_28%,var(--blue-cobalt-700)_70%,var(--blue-electric))] min-[821px]:text-ice ${servicePage ? "rounded-none" : "min-[821px]:rounded-b-xl"} ${
         isVisible
           ? "visible translate-y-0 opacity-100"
           : "invisible pointer-events-none translate-y-full opacity-0"
@@ -245,7 +246,11 @@ export function StickyCtaBar({ content }: StickyCtaBarProps) {
 
         <div className="relative order-2 flex w-full min-w-0 flex-col items-center justify-center self-stretch bg-cloud py-3 pl-0 pr-3.5 text-center before:pointer-events-none before:absolute before:inset-y-0 before:right-full before:w-7 before:bg-cloud before:content-[''] before:[mask-image:radial-gradient(ellipse_100%_100%_at_0_100%,transparent_98%,#000_100%)] min-[560px]:pr-[22px] min-[821px]:col-start-2 min-[821px]:row-start-1 min-[821px]:w-auto min-[821px]:max-w-[264px] min-[821px]:bg-transparent min-[821px]:pr-8 min-[821px]:before:hidden">
           <a
-            className="inline-flex min-h-11 max-w-full items-center justify-center gap-1.5 rounded-full border border-cloud/80 bg-[linear-gradient(115deg,var(--blue-cobalt-700),var(--blue-cobalt-700)_65%,var(--blue-navy-700))] px-2.5 py-2 text-center text-[0.6875rem] font-extrabold !text-white shadow-[inset_0_1px_rgba(255,255,255,0.25),0_6px_18px_rgba(13,92,184,0.2)] transition-[transform,box-shadow] duration-200 hover:-translate-y-0.5 hover:shadow-[0_8px_22px_rgba(13,92,184,0.3)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sky motion-reduce:transition-none max-[820px]:w-full max-[820px]:text-xs max-[820px]:font-semibold max-[820px]:leading-[1.3] min-[560px]:text-xs min-[821px]:gap-2.5 min-[821px]:whitespace-nowrap min-[821px]:border-sky/50 min-[821px]:bg-[linear-gradient(135deg,#67e8f9,#22d3ee)] min-[821px]:px-6 min-[821px]:py-2.5 min-[821px]:font-semibold min-[821px]:text-navy-950! min-[821px]:shadow-[0_0_24px_rgba(34,211,238,0.3)] min-[821px]:hover:shadow-[0_0_32px_rgba(34,211,238,0.5)] min-[821px]:focus-visible:outline-cloud min-[1100px]:text-sm"
+            className={`inline-flex min-h-11 max-w-full items-center justify-center gap-1.5 rounded-full border border-cloud/80 px-2.5 py-2 text-center text-[0.6875rem] font-extrabold shadow-[inset_0_1px_rgba(255,255,255,0.25),0_6px_18px_rgba(13,92,184,0.2)] transition-[transform,box-shadow] duration-200 hover:-translate-y-0.5 hover:shadow-[0_8px_22px_rgba(13,92,184,0.3)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sky motion-reduce:transition-none max-[820px]:w-full max-[820px]:text-xs max-[820px]:font-semibold max-[820px]:leading-[1.3] min-[560px]:text-xs min-[821px]:gap-2.5 min-[821px]:whitespace-nowrap min-[821px]:border-sky/50 min-[821px]:px-6 min-[821px]:py-2.5 min-[821px]:font-semibold min-[821px]:focus-visible:outline-cloud min-[1100px]:text-sm ${
+              servicePage
+                ? "bg-white text-navy-950!"
+                : "bg-[linear-gradient(115deg,var(--blue-cobalt-700),var(--blue-cobalt-700)_65%,var(--blue-navy-700))] text-white! min-[821px]:bg-[linear-gradient(135deg,#67e8f9,#22d3ee)] min-[821px]:text-navy-950! min-[821px]:shadow-[0_0_24px_rgba(34,211,238,0.3)] min-[821px]:hover:shadow-[0_0_32px_rgba(34,211,238,0.5)]"
+            }`}
             href={content.cta.href}
             tabIndex={isVisible ? undefined : -1}
             {...linkTargetProps(content.cta)}

@@ -906,6 +906,7 @@ export function CompanyRegistrationPage({
       seo={content.seo}
       site={content.site}
       stickyBar={content.stickyBar}
+      servicePage
     >
       <section
         className="relative isolate overflow-hidden border-b border-sky/15 bg-navy-950 pb-16 pt-10 text-white min-[560px]:pb-20 min-[560px]:pt-12 min-[821px]:pb-24 min-[821px]:pt-14"
@@ -1257,12 +1258,12 @@ export function CompanyRegistrationPage({
                 <YouTubeVideosSection section={content.youtubeVideos} />
               ) : null}
 
-              {content.resultsSection ? <ResultsSection section={content.resultsSection} /> : null}
               <ServicePublicationStrip
                 firstPublishedAt={content.firstPublishedAt}
                 publishedAt={content.publishedAt}
                 updatedAt={content.updatedAt}
               />
+              {content.resultsSection ? <ResultsSection section={content.resultsSection} /> : null}
             </div>
             {hasExtraContentSidebar ? (
               <ExtraContentSidebar

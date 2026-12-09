@@ -106,5 +106,9 @@ If a command cannot be run, clearly explain why.
 
 ## Prompt:-
 
-Now there are few changes:-
+Now there are few changes :-
 
+1. In service Pages the fixed stick bar button get free consultation background to be white.
+2. In Whatsapp Floating Icon I want the jr logo to be in centre.
+3. The Placement of publish Date in service pages Ui i want that to be placed between Written By and review section.
+4. Change Favicon of jrcompliance website.

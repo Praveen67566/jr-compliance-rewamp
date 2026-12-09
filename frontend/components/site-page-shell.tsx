@@ -8,7 +8,7 @@ import { TrackedWhatsAppLink } from "@/components/contact-tracking";
 import type { PageChromeContent, Seo, StickyBarContent } from "@/lib/types";
 
 type SitePageShellProps = PropsWithChildren<
-  PageChromeContent & { seo?: Seo; stickyBar?: StickyBarContent; header?: ReactNode }
+  PageChromeContent & { seo?: Seo; stickyBar?: StickyBarContent; header?: ReactNode; servicePage?: boolean }
 >;
 
 /** Shared, content-driven chrome for the home page and every editorial route. */
@@ -20,6 +20,7 @@ export function SitePageShell({
   seo,
   site,
   stickyBar,
+  servicePage = false,
 }: SitePageShellProps) {
   return (
     <div className="site-shell pb-[var(--sticky-cta-offset,0px)]">
@@ -27,7 +28,7 @@ export function SitePageShell({
       {header ?? <SiteHeader navigation={navigation} site={site} />}
       <main id="main-content" tabIndex={-1}>{children}</main>
       <SiteFooter footer={footer} site={site} />
-      {stickyBar ? <StickyCtaBar content={stickyBar} /> : null}
+      {stickyBar ? <StickyCtaBar content={stickyBar} servicePage={servicePage} /> : null}
       {site.whatsAppHref ? (
         <TrackedWhatsAppLink
           className="group/whatsapp site-floating-control site-floating-control--right fixed z-[40] block size-[60px] rounded-full transition-[bottom] duration-500 ease-[cubic-bezier(.22,1,.36,1)] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-sky motion-reduce:transition-none"
@@ -44,15 +45,15 @@ export function SitePageShell({
           >
             <span className="mb-3 flex items-center gap-2.5">
               <span
-                className="grid size-[38px] flex-none place-items-center rounded-full border border-sky/50 bg-cloud p-1"
+                className="flex size-[38px] flex-none items-center justify-center overflow-hidden rounded-full border border-sky/50 bg-cloud p-1"
                 aria-hidden="true"
               >
                 <img
-                  className="size-full object-contain"
+                  className="block size-7 shrink-0 object-contain"
                   src="/images/jr-whatsapp-icon.png"
                   alt=""
-                  width={30}
-                  height={30}
+                  width={28}
+                  height={28}
                 />
               </span>
               <span className="min-w-0">

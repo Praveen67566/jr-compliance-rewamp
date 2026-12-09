@@ -89,12 +89,17 @@ describe("service publication dates and optional testimonials", () => {
     assert.equal(page.firstPublishedAt, firstPublishedAt);
     assert.equal(page.publishedAt, publishedAt);
     assert.equal(page.updatedAt, updatedAt);
-    const html = renderPage(page);
+    const html = renderPage({ ...page, writtenBy: {
+      label: "Written by", name: "Service author", role: "Compliance specialist",
+      avatar: "/images/jr-whatsapp-icon.png", experience: "9+ years",
+      biography: "Service content author.", verified: true,
+    } });
     assert.match(html, /Published on/);
     assert.match(html, /1 Nov 2026/);
     assert.match(html, /Modified on/);
     assert.match(html, /3 Dec 2026/);
-    assert.ok(html.indexOf('id="results"') < html.indexOf('aria-label="Page publication dates"'));
+    assert.ok(html.indexOf('id="written-by"') < html.indexOf('aria-label="Page publication dates"'));
+    assert.ok(html.indexOf('aria-label="Page publication dates"') < html.indexOf('id="results"'));
   });
 
   it("renders dates in the same position when the results section is omitted", async () => {
