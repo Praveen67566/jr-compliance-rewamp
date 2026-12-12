@@ -1,0 +1,102 @@
+[2026-12-11 16:28:34.356] info: [transfer] Diagnostic log file: /Users/yalagalasrinivas/praveen-dev/jr-compliance-rewamp/cms/transfer_1796986714352.log (info-level messages are written here even without --verbose)
+[2026-12-11 16:28:34.357] info: [remote-source-provider] establishing websocket connection
+
+[2026-12-11 16:28:34.360] info: [local-destination-provider] validating options
+
+[2026-12-11 16:28:37.200] info: [remote-source-provider] established websocket connection
+
+[2026-12-11 16:28:37.200] info: [remote-source-provider] creating dispatcher
+
+[2026-12-11 16:28:37.201] info: [remote-source-provider] created dispatcher
+
+[2026-12-11 16:28:37.201] info: [remote-source-provider] initialize transfer
+
+[2026-12-11 16:28:37.202] info: [remote-source-provider] dispatching message command:init uuid:8447c415-d013-48d2-a948-59f58cc6c2b7 sent:0
+
+[2026-12-11 16:28:37.805] info: [pull-handler] received command:init uuid:8447c415-d013-48d2-a948-59f58cc6c2b7
+
+[2026-12-11 16:28:37.805] info: [remote-source-provider] received response to message command: init uuid: 8447c415-d013-48d2-a948-59f58cc6c2b7 sent: 0
+
+[2026-12-11 16:28:37.808] info: [remote-source-provider] received response to message command: init uuid: 8447c415-d013-48d2-a948-59f58cc6c2b7 sent: 0
+
+[2026-12-11 16:28:37.808] info: [remote-source-provider] initialized transfer 32cd4913-cfd0-4c33-b096-017a7b1bf072
+
+[2026-12-11 16:28:37.809] info: [remote-source-provider] dispatching message action:bootstrap  uuid:c1b8563c-5e2f-43c2-966c-ca1406bbaf9e sent:0
+
+[2026-12-11 16:28:39.114] info: [pull-handler] received transfer action:bootstrap step:action uuid:c1b8563c-5e2f-43c2-966c-ca1406bbaf9e
+
+[2026-12-11 16:28:39.114] info: [remote-source-provider] received response to message action:bootstrap  uuid:c1b8563c-5e2f-43c2-966c-ca1406bbaf9e sent:0
+
+[2026-12-11 16:28:39.114] info: [remote-source-provider] received response to message action:bootstrap  uuid:c1b8563c-5e2f-43c2-966c-ca1406bbaf9e sent:0
+
+[2026-12-11 16:28:39.115] info: [remote-source-provider] dispatching message action:getMetadata  uuid:62108c02-a157-4da9-a694-4884ad74265c sent:0
+
+[2026-12-11 16:28:40.080] info: [pull-handler] received transfer action:getMetadata step:action uuid:62108c02-a157-4da9-a694-4884ad74265c
+
+[2026-12-11 16:28:40.081] info: [remote-source-provider] received response to message action:getMetadata  uuid:62108c02-a157-4da9-a694-4884ad74265c sent:0
+
+[2026-12-11 16:28:40.081] info: [local-source-provider] getting metadata
+
+[2026-12-11 16:28:40.081] info: [remote-source-provider] received response to message action:getMetadata  uuid:62108c02-a157-4da9-a694-4884ad74265c sent:0
+
+[2026-12-11 16:28:40.081] info: [remote-source-provider] received response to message action:getMetadata  uuid:62108c02-a157-4da9-a694-4884ad74265c sent:0
+
+[2026-12-11 16:28:40.081] info: [local-destination-provider] getting metadata
+
+[2026-12-11 16:28:40.082] info: [remote-source-provider] dispatching message action:getMetadata  uuid:8357132e-112a-4763-8774-a9827afad1d2 sent:0
+
+[2026-12-11 16:28:40.671] info: [pull-handler] received transfer action:getMetadata step:action uuid:8357132e-112a-4763-8774-a9827afad1d2
+
+[2026-12-11 16:28:40.671] info: [remote-source-provider] received response to message action:getMetadata  uuid:8357132e-112a-4763-8774-a9827afad1d2 sent:0
+
+[2026-12-11 16:28:40.673] info: [local-source-provider] getting metadata
+
+[2026-12-11 16:28:40.673] info: [remote-source-provider] received response to message action:getMetadata  uuid:8357132e-112a-4763-8774-a9827afad1d2 sent:0
+
+[2026-12-11 16:28:40.673] info: [remote-source-provider] received response to message action:getMetadata  uuid:8357132e-112a-4763-8774-a9827afad1d2 sent:0
+
+[2026-12-11 16:28:40.673] info: [local-destination-provider] getting metadata
+
+[2026-12-11 16:28:40.674] info: [remote-source-provider] dispatching message action:getSchemas  uuid:d90d3577-5f07-4ff6-b333-187fe9ccb8fc sent:0
+
+[2026-12-11 16:28:41.264] info: [pull-handler] received transfer action:getSchemas step:action uuid:d90d3577-5f07-4ff6-b333-187fe9ccb8fc
+
+[2026-12-11 16:28:41.264] info: [remote-source-provider] received response to message action:getSchemas  uuid:d90d3577-5f07-4ff6-b333-187fe9ccb8fc sent:0
+
+[2026-12-11 16:28:41.268] info: [local-source-provider] getting schemas
+
+[2026-12-11 16:28:41.268] info: [remote-source-provider] received response to message action:getSchemas  uuid:d90d3577-5f07-4ff6-b333-187fe9ccb8fc sent:0
+
+[2026-12-11 16:28:42.443] info: [remote-source-provider] received response to message action:getSchemas  uuid:d90d3577-5f07-4ff6-b333-187fe9ccb8fc sent:0
+
+[2026-12-11 16:28:42.444] info: [local-destination-provider] getting schema
+
+[2026-12-11 16:28:42.471] info: [local-destination-provider] creating assets backup directory
+
+[2026-12-11 16:28:42.482] info: [local-destination-provider] created assets backup directory /Users/yalagalasrinivas/praveen-dev/jr-compliance-rewamp/cms/public/uploads_backup_1796986714351
+
+[2026-12-11 16:28:42.482] info: [local-destination-provider] deleting all assets
+
+[2026-12-11 16:28:42.556] info: [local-destination-provider] deleted all assets
+
+[2026-12-11 16:28:42.556] info: [local-destination-provider] deleting record 
+
+[2026-12-11 16:28:48.876] info: [remote-source-provider] dispatching message action:start step:entities uuid:77c729e6-67a9-41ed-9a19-165400b34aab sent:0
+
+[2026-12-11 16:28:51.988] info: [pull-handler] received transfer action:start step:step uuid:77c729e6-67a9-41ed-9a19-165400b34aab
+
+[2026-12-11 16:28:51.988] info: [remote-source-provider] received response to message action:start step:entities uuid:77c729e6-67a9-41ed-9a19-165400b34aab sent:0
+
+[2026-12-11 16:28:51.988] info: [local-source-provider] creating entities read stream
+
+[2026-12-11 16:28:51.988] info: [remote-source-provider] received response to message action:start step:entities uuid:77c729e6-67a9-41ed-9a19-165400b34aab sent:0
+
+[2026-12-11 16:28:51.988] info: [remote-source-provider] received response to message action:start step:entities uuid:77c729e6-67a9-41ed-9a19-165400b34aab sent:0
+
+[2026-12-11 16:28:51.988] info: [local-destination-provider] creating entities stream
+
+[2026-12-11 16:33:06.423] error: [ERROR] The operation was aborted
+[2026-12-11 16:33:06.427] info: [local-destination-provider] Rolling back transaction
+
+[2026-12-11 16:33:06.448] info: [local-destination-provider] Rolled back transaction
+
